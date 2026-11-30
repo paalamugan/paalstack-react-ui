@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -45,6 +46,72 @@ jobs:
       - name: Build config package
         run: pnpm build:config
 
+      # A run either opens the version PR (no registry auth needed) or publishes.
+      # Knowing which one this is keeps a version-PR run from failing on a token
+      # it was never going to use.
+      - name: Work out whether this run publishes
+        id: mode
+        run: |
+          pending=$(find .changeset -maxdepth 1 -name '*.md' ! -name 'README.md' | wc -l | tr -d ' ')
+          if [ "$pending" -eq 0 ]; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+            echo "no pending changesets: this run publishes whatever is not on the registry"
+          else
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            echo "$pending pending changeset(s): this run only opens the version PR"
+          fi
+
+      # The old failure mode was a bare `E404 Not Found - PUT` from deep inside
+      # changesets, which reads like a missing package rather than a dead token.
+      # npm answers 404 for a scoped publish the token cannot perform, so this
+      # step turns that into the actual cause and the actual fix.
+      - name: Check npm credentials before changesets tries to use them
+        if: steps.mode.outputs.publish == 'true'
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          HAS_TOKEN: ${{ secrets.NPM_TOKEN != '' }}
+        run: |
+          if [ "$HAS_TOKEN" != "true" ]; then
+            echo "::error title=NPM_TOKEN is not set::The release publishes packages but the repository has no NPM_TOKEN secret. Add one with: gh secret set NPM_TOKEN. See docs/release-auth.md."
+            exit 1
+          fi
+          set +e
+          user=$(npm whoami 2>&1)
+          rc=$?
+          set -e
+          if [ $rc -ne 0 ]; then
+            echo "npm whoami failed, so the token does not authenticate at all:"
+            echo "$user"
+            echo "::error title=NPM_TOKEN is invalid or expired::registry.npmjs.org rejected the token. Mint a new granular token with read and write access to @paalstack, then run: gh secret set NPM_TOKEN. See docs/release-auth.md."
+            exit 1
+          fi
+          echo "token authenticates as $user"
+
+          failed=""
+          for name in $(node -e '
+            const fs = require("fs");
+            for (const d of fs.readdirSync("packages")) {
+              const f = `packages/${d}/package.json`;
+              if (!fs.existsSync(f)) continue;
+              const p = JSON.parse(fs.readFileSync(f, "utf8"));
+              if (!p.private && p.name) console.log(p.name);
+            }
+          '); do
+            set +e
+            out=$(npm owner ls "$name" 2>&1)
+            rc=$?
+            set -e
+            if [ $rc -ne 0 ]; then
+              echo "::warning title=$user is not listed as an owner of $name::Publishing may still work with a granular token that has write access to the scope. If the publish below fails with E404, this is the reason."
+              failed="$failed $name"
+            else
+              echo "$name: $user is an owner"
+            fi
+          done
+          if [ -n "$failed" ]; then
+            echo "no write access detectable for:$failed"
+          fi
+
       - name: Create Release Pull Request or Publish
         id: changesets
         uses: changesets/action@v1
@@ -56,3 +123,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      # Whatever changesets failed on, name the remedy here rather than leaving a
+      # bare `E404 Not Found - PUT` as the last thing in the log.
+      - name: Explain a failed publish
+        if: failure() && steps.changesets.outcome == 'failure'
+        run: |
+          echo "::error title=The release did not publish::The build and tests passed and changesets reached the registry, so this is npm auth. npm answers 404 for a scoped publish the token cannot perform. Mint a granular token with read and write on @paalstack, run: gh secret set NPM_TOKEN, then re-run this workflow from the Actions tab. See docs/release-auth.md."

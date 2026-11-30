@@ -1,0 +1,112 @@
+name: npm auth health
+
+# A dead publish token should never be discovered by a release. This runs weekly,
+# before anything is blocked, and opens an issue instead of waiting for someone to
+# notice a red run in a tab nobody watches.
+
+on:
+  schedule:
+    - cron: '30 0 * * 1' # Monday 06:00 IST
+  workflow_dispatch:
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  check:
+    name: Check npm credentials
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Check the token can still publish
+        id: check
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          HAS_TOKEN: ${{ secrets.NPM_TOKEN != '' }}
+        run: |
+          problems=""
+          if [ "$HAS_TOKEN" != "true" ]; then
+            problems="The NPM_TOKEN secret is missing."
+          else
+            set +e
+            user=$(npm whoami 2>&1)
+            rc=$?
+            set -e
+            if [ $rc -ne 0 ]; then
+              problems="npm whoami failed, so NPM_TOKEN does not authenticate: $user"
+            else
+              echo "token authenticates as $user"
+              for name in $(node -e '
+                const fs = require("fs");
+                for (const d of fs.readdirSync("packages")) {
+                  const f = `packages/${d}/package.json`;
+                  if (!fs.existsSync(f)) continue;
+                  const p = JSON.parse(fs.readFileSync(f, "utf8"));
+                  if (!p.private && p.name) console.log(p.name);
+                }
+              '); do
+                set +e
+                out=$(npm owner ls "$name" 2>&1)
+                rc=$?
+                set -e
+                if [ $rc -ne 0 ]; then
+                  echo "$name: no access as $user"
+                  problems="$problems $name is not publishable by $user (npm reports this as 404)."
+                else
+                  echo "$name: $user is an owner"
+                fi
+              done
+            fi
+          fi
+
+          if [ -n "$problems" ]; then
+            {
+              echo "problems<<EOF"
+              echo "$problems"
+              echo "EOF"
+            } >> "$GITHUB_OUTPUT"
+            echo "::warning title=npm publish is broken::$problems"
+          fi
+
+      - name: Open an issue so this is not only a red cross
+        if: steps.check.outputs.problems != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROBLEMS: ${{ steps.check.outputs.problems }}
+        run: |
+          title="npm publish credentials are broken"
+          existing=$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number // empty')
+          body=$(printf '%s\n\n%s\n\n%s\n' \
+            "The weekly npm auth check failed, so the next release would fail too." \
+            "$PROBLEMS" \
+            "Fix: mint a granular token with read and write on @paalstack, then run \`gh secret set NPM_TOKEN\`. Full runbook in docs/release-auth.md.")
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "$body"
+          else
+            gh issue create --title "$title" --body "$body" --label ci 2>/dev/null \
+              || gh issue create --title "$title" --body "$body"
+          fi
+          echo "::error title=npm publish is broken::$PROBLEMS"
+
+      - name: Close the issue once publishing works again
+        if: steps.check.outputs.problems == ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          title="npm publish credentials are broken"
+          existing=$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "The weekly npm auth check passes again, so this is resolved."
+            gh issue close "$existing" --reason completed
+          fi
