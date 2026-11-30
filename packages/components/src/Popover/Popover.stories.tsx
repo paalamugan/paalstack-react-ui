@@ -7,7 +7,7 @@ import { Text } from '@/layouts/Text';
 import { Button } from '../Button';
 import { Input } from '../Input';
 import { Label } from '../Label';
-import { Popover, PopoverContent, PopoverRoot, PopoverTrigger } from './Popover';
+import { Popover, PopoverAnchor, PopoverContent, PopoverRoot, PopoverTrigger } from './Popover';
 
 const meta: Meta<typeof Popover> = {
   title: 'Components/Popover',
@@ -95,6 +95,27 @@ export const WithRawTrigger: Story = {
             </div>
           </div>
         </div>
+      </PopoverContent>
+    </PopoverRoot>
+  ),
+};
+
+/**
+ * The popover is placed against the anchor, not the trigger. Both are visible
+ * here so the offset is obvious: the trigger sits on the left, the anchor is a
+ * field on the right, and the content opens under the field.
+ */
+export const WithAnchor: Story = {
+  render: () => (
+    <PopoverRoot>
+      <div className="flex items-start gap-40">
+        <PopoverTrigger className="rounded-md border px-3 py-2 text-sm">Open</PopoverTrigger>
+        <PopoverAnchor>
+          <div className="w-56 rounded-md border px-3 py-2 text-sm">Anchored to this field</div>
+        </PopoverAnchor>
+      </div>
+      <PopoverContent>
+        <p className="text-sm">This popover is anchored to the field on the right.</p>
       </PopoverContent>
     </PopoverRoot>
   ),
