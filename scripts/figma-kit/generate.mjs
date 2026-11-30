@@ -527,8 +527,10 @@ function runContrast(tokens) {
       push('muted-foreground', t.css, 'info');
     }
   }
-  push('muted-foreground', 'muted', 'info');
-  push('muted-foreground', 'card', 'info');
+  // Muted text on a tinted band is the most common pattern in the section kit,
+  // so it is gated, not advised: 4.34:1 shipping as an "info" line is a defect.
+  push('muted-foreground', 'muted', 'must');
+  push('muted-foreground', 'card', 'must');
 
   // Shipped alert tints, measured the way the component builds the surface.
   for (const [variant, textCss, alpha] of ALERT_TINTS) {
