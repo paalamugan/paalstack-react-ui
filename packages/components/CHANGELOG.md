@@ -1,5 +1,27 @@
 # @paalstack/react-components
 
+## 1.7.0
+
+### Minor Changes
+
+- [`a9de69d`](https://github.com/paalamugan/paalstack-react-ui/commit/a9de69dc280e2c4706a15787dfe4090aa73225f8) Thanks [@paalamugan](https://github.com/paalamugan)! - Add `PopoverAnchor`, the last name in the shadcn popover API this library was missing.
+
+  Base UI positions a popover against its trigger, and expresses any other reference
+  point as an `anchor` prop on the positioner. There is no anchor part to export the way
+  Radix has one, so the new component registers itself with the popover root through
+  context and the content hands that element to the positioner.
+
+      <PopoverRoot>
+        <PopoverTrigger>Open</PopoverTrigger>
+        <PopoverAnchor>
+          <Input />
+        </PopoverAnchor>
+        <PopoverContent>Anchored to the field, not the button</PopoverContent>
+      </PopoverRoot>
+
+  Without an anchor the behaviour is unchanged: the positioner receives `undefined` and
+  falls back to the trigger. That keeps every existing call site identical.
+
 ## 1.6.2
 
 ### Patch Changes
