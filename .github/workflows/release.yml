@@ -122,7 +122,44 @@ jobs:
           title: 'chore: version packages'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # npm reads NODE_AUTH_TOKEN. changesets/action reads NPM_TOKEN to decide
+          # between the token path and OIDC trusted publishing, so it needs both.
+          # With only NODE_AUTH_TOKEN set, the action announced "No NPM_TOKEN
+          # found, but OIDC is available", published nothing, and still reported
+          # success. That is the bug this pair of env vars fixes.
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      # changesets takes npm's exit code as the truth. It said success once while
+      # the registry had nothing, so the registry is asked directly instead.
+      - name: Confirm the versions actually reached npm
+        if: steps.mode.outputs.publish == 'true' && steps.changesets.outcome == 'success'
+        run: |
+          missing=""
+          for pair in $(node -e '
+            const fs = require("fs");
+            for (const d of fs.readdirSync("packages")) {
+              const f = `packages/${d}/package.json`;
+              if (!fs.existsSync(f)) continue;
+              const p = JSON.parse(fs.readFileSync(f, "utf8"));
+              if (!p.private && p.name) console.log(`${p.name}@${p.version}`);
+            }
+          '); do
+            set +e
+            found=$(npm view "$pair" version 2>/dev/null)
+            rc=$?
+            set -e
+            if [ $rc -ne 0 ] || [ -z "$found" ]; then
+              echo "$pair is not on the registry"
+              missing="$missing $pair"
+            else
+              echo "$pair is live"
+            fi
+          done
+          if [ -n "$missing" ]; then
+            echo "::error title=Published locally but missing from npm:$missing::changesets reported success and this run created the tag, but the registry does not have these versions. Do not install them. Read the release run for the publish path actually used, and see docs/release-auth.md."
+            exit 1
+          fi
 
       # Whatever changesets failed on, name the remedy here rather than leaving a
       # bare `E404 Not Found - PUT` as the last thing in the log.
