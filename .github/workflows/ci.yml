@@ -70,6 +70,12 @@ jobs:
       - name: Lint
         run: pnpm lint
 
+      # The inventories in skills/paalstack-react-ui/references are generated from
+      # source. A component change without a regeneration would ship a stale
+      # reference inside the npm tarballs, so this fails instead.
+      - name: Skill references match the source
+        run: pnpm skills:references --check
+
       - name: Sync skills drift check
         run: pnpm lint:skills
 

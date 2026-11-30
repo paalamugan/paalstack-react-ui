@@ -8,7 +8,9 @@ An AI-agent skill that teaches any coding agent how to use this library correctl
 skills/paalstack-react-ui/
 ├── SKILL.md                          # Main skill: package map, APIs, setup, build, pitfalls
 ├── references/
-│   └── component-inventory.md        # Every component + its props API signatures
+│   ├── component-inventory.md        # 77 components: parts, props, variants, data-slots
+│   ├── hooks-inventory.md            # 77 hooks: signature, params, return type
+│   └── icons-inventory.md            # 31 icon namespaces, set behind each, import paths
 └── scripts/
     └── build-batched.sh              # Memory-safe batched build (resumable)
 ```
@@ -90,3 +92,15 @@ When contributing to the library, update the skill in the same PR as component c
 
 1. The monorepo copy (`skills/paalstack-react-ui/` here) — source of truth
 2. It gets packed into the next release automatically (see `files` in package.json)
+
+The three reference inventories are generated, not written. After adding or
+changing a component, a hook or an icon set:
+
+```bash
+pnpm skills:references   # regenerate the inventories from source
+pnpm skills:sync         # copy the skill into packages/{ui,hooks,icons}
+pnpm lint:skills         # confirm every per-package copy matches
+```
+
+CI runs `pnpm skills:references --check` and `pnpm lint:skills`, so a stale
+inventory fails the build instead of shipping in a tarball.

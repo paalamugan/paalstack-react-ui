@@ -1,7 +1,7 @@
 ---
 name: paalstack-react-ui
 description: "Use @paalstack/react-ui in projects: APIs, setup, build."
-version: 0.1.0
+version: 0.2.0
 author: Hermes Agent
 license: MIT
 metadata:
@@ -27,11 +27,21 @@ that imports the library, adding components to it, or building/publishing it.
 
 ## Files in this skill
 
-- `references/component-inventory.md` — full component list with props-API
-  signatures for every component. Consult before writing UI code.
+- `references/component-inventory.md` — all 77 component directories and 452
+  exported names: every part, the props each one accepts (required first),
+  variants and data-slot values. **Read this before writing UI code** instead of
+  guessing a prop name.
+- `references/hooks-inventory.md` — 77 hooks with the signature copied from the
+  source, their parameters and return types.
+- `references/icons-inventory.md` — 31 icon namespaces, 50,389 icons, the
+  react-icons set behind each one, and the import path for a consumer project.
 - `scripts/build-batched.sh` — memory-safe batched build (copy of the
   monorepo's canonical script; set `PAALSTACK_REACT_UI_DIR` if running
   outside the monorepo).
+
+All three references are generated from source by `pnpm skills:references`
+(`scripts/generate-skill-references.mjs`). Do not hand-edit them: CI regenerates
+and fails when a committed reference no longer matches the code.
 
 ## Package map
 
@@ -42,13 +52,17 @@ that imports the library, adding components to it, or building/publishing it.
 | packages/layouts | — | Box, Stack, Text, Heading, Typography primitives |
 | packages/providers | — | ThemeProvider, NextThemeProvider, FormatIntlProvider, ToastProvider (sonner) |
 | packages/shared | — | `cn`, `Slot`, constants, types |
-| packages/hooks | — | 73 hooks (useMediaQuery, useControllable, ...) |
-| packages/icons | — | react-icons re-exports (`@/icons/lu` = lucide via react-icons) |
+| packages/hooks | `@paalstack/react-hooks` | 77 hooks across 72 directories (useMediaQuery, useControllable, ...) |
+| packages/icons | `@paalstack/react-icons` | 31 react-icons sets as subpaths (`@paalstack/react-icons/lu`, `.../rx`), `@/icons/lu` inside the monorepo |
+| packages/sections | — (private) | six page sections emitted as a shadcn registry, not published |
 
 Stack: React 18+, Base UI primitives (`@base-ui/react/*`), Tailwind CSS v4,
-class-variance-authority. shadcn/ui parity: every shadcn component has an
-equivalent here, plus 20+ extras (ButtonGroup, DatePicker, FileUpload,
-MultiSelect, NumberInput, ...).
+class-variance-authority, react-hook-form. shadcn/ui parity: every shadcn
+component has an equivalent here, plus 20+ extras (ButtonGroup, DatePicker,
+FileUpload, MultiSelect, NumberInput, ...). `Form` ships the full shadcn field
+set (`FormField`, `FormItem`, `FormLabel`, `FormControl`, `FormDescription`,
+`FormMessage`, `useFormField`) alongside the props API, and `PopoverAnchor`
+makes any element the reference point for a popover the way Radix's Anchor does.
 
 ## Install & setup in a consumer project
 
@@ -127,6 +141,26 @@ Do not "simplify" the `<form>` by dropping `method={method}` — the test in
 `packages/components/src/Form/Form.test.tsx` guards it, and it is the only
 thing standing between a fast click and a password in a URL.
 
+## Colour: three roles per family, and never a raw value
+
+| token | role |
+|---|---|
+| `--<name>` + `--<name>-foreground` | strong fill, and the text that sits on it |
+| `--<name>-soft` | a tinted **surface** |
+| `--<name>-soft-fg` | the **text** that goes on that tint |
+
+A soft panel is `bg-primary-soft/30 text-primary-soft-fg`, never
+`bg-primary-soft text-primary`: `--primary` has to stay mid-dark to carry white
+button text, so on a tint it reads about 2.8:1. `-soft-fg` exists for exactly
+that reason and is solved per mode.
+
+Sections and components use palette tokens only. Never a hex value, `rgb()` or
+`oklch()` in a class. The palette is gated: `pnpm figma:tokens` measures 35
+text-on-surface pairs and exits non-zero when one drops below 4.5:1, dark text on
+the muted band included. A layout can still create a pairing nobody declared, so
+if a section puts muted text on a tinted surface, measure it in the browser
+rather than assuming.
+
 ## Component conventions (when editing the library)
 
 - `cn` from `@/shared/lib`; `Slot` from `@/shared/utils`
@@ -191,6 +225,35 @@ Type-check only (no bundle): `npx tsc --noEmit -p packages/components/tsconfig.j
 7. If it introduces a new npm dependency, add it to BOTH packages/components/
    package.json AND packages/ui/package.json (ui bundles the components).
 8. Add a changeset (minor for new components) covering BOTH packages.
+
+## Section kit — six page sections as a shadcn registry
+
+`packages/sections` holds Hero, FeatureBento, Pricing, Testimonials, Faq and
+Footer, authored on library primitives. They are not published to npm; the
+registry is the deliverable:
+
+```bash
+npx shadcn@latest add https://<host>/r/pricing.json
+```
+
+Installable items live in `registry/r/*.json`, indexed by `registry/registry.json`.
+Each item is a `registry:block` depending on `@paalstack/react-ui`, with its files
+inlined so an install is a copy. Regenerate with `pnpm sections:build`, check with
+`pnpm sections:check`, and type-check the emitted files with `pnpm sections:verify`.
+CI regenerates and fails when the committed registry drifts from the sources.
+
+## Keeping the references current
+
+```bash
+pnpm skills:references          # regenerate the three inventories from source
+pnpm skills:references --check  # exit 1 when a committed reference is stale
+pnpm skills:sync                # copy the skill into the packages that ship it
+pnpm lint:skills                # verify the per-package copies match
+```
+
+Run all four after adding or changing a component, a hook or an icon set. The
+generator reports what it found, so a new component that never reached the barrel
+is visible as an inventory entry with no props rather than as a silent gap.
 
 ## Releasing
 

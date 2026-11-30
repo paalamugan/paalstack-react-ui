@@ -39,17 +39,24 @@ const TARGETS = [
   {
     name: '@paalstack/react-ui',
     targetDir: join(ROOT, 'packages', 'ui', 'skills', 'paalstack-react-ui'),
-    shipFiles: ['SKILL.md', 'README.md', 'scripts/build-batched.sh', 'references/component-inventory.md'],
+    shipFiles: [
+      'SKILL.md',
+      'README.md',
+      'scripts/build-batched.sh',
+      'references/component-inventory.md',
+      'references/hooks-inventory.md',
+      'references/icons-inventory.md',
+    ],
   },
   {
     name: '@paalstack/react-hooks',
     targetDir: join(ROOT, 'packages', 'hooks', 'skills', 'paalstack-react-ui'),
-    shipFiles: ['SKILL.md', 'references/component-inventory.md'],
+    shipFiles: ['SKILL.md', 'references/component-inventory.md', 'references/hooks-inventory.md'],
   },
   {
     name: '@paalstack/react-icons',
     targetDir: join(ROOT, 'packages', 'icons', 'skills', 'paalstack-react-ui'),
-    shipFiles: ['SKILL.md', 'references/component-inventory.md'],
+    shipFiles: ['SKILL.md', 'references/component-inventory.md', 'references/icons-inventory.md'],
   },
 ];
 
