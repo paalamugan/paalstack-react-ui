@@ -195,43 +195,112 @@ function variantsOf(source) {
 
 /**
  * A hook's declaration as a reader would write it: name, type parameters,
- * parameter list and return type. Scanning to the matching closing paren is the
- * only way to keep a default like `options = { leading: false }` intact.
+ * parameter list and return type.
+ *
+ * The type-parameter block is skipped with its own depth counter before looking
+ * for the parameter list, because a generic like `T extends (...args: never[])`
+ * contains parentheses and a naive scan to the first `(` cuts the signature in
+ * half. A declaration that is not a function (a ternary choosing between two
+ * effect hooks, for instance) is rendered as the value it is.
  */
 function signatureOf(source, name) {
-  const declaration = new RegExp(`export\\s+(?:const|function)\\s+${name}\\b`);
-  const match = declaration.exec(source);
+  const match =
+    new RegExp(`export\\s+(?:const|function)\\s+${name}\\b`).exec(source) ??
+    new RegExp(`(?:^|\\n)\\s*(?:export\\s+)?(?:const|function)\\s+${name}\\b`).exec(source);
   if (!match) return null;
 
   let index = match.index + match[0].length;
-  let prefix = '';
-  while (index < source.length && source[index] !== '(') {
-    if (source[index] === ';' || source[index] === '\n') return null;
-    prefix += source[index];
+  const skipWhitespace = () => {
+    while (index < source.length && /\s/.test(source[index])) index += 1;
+  };
+
+  skipWhitespace();
+
+  // `export const useX = <T>(...) => ...` — the assignment sits between the name
+  // and the type parameters, and leaving it in place makes the scan look for a
+  // value instead of a signature.
+  if (source[index] === '=') {
     index += 1;
+    skipWhitespace();
   }
 
-  let depth = 1;
-  const start = index;
-  index += 1;
-  while (index < source.length && depth > 0) {
+  let generics = '';
+  if (source[index] === '<') {
+    let depth = 0;
+    const from = index;
+    while (index < source.length) {
+      // `T extends (...args: never[]) => unknown` puts a `>` inside the
+      // constraint; counting it closes the block early and the parameter list
+      // is then read as a return value.
+      if (source[index] === '=' && source[index + 1] === '>') {
+        index += 2;
+        continue;
+      }
+      if (source[index] === '<') depth += 1;
+      else if (source[index] === '>') {
+        depth -= 1;
+        if (depth === 0) {
+          index += 1;
+          break;
+        }
+      }
+      index += 1;
+    }
+    generics = source.slice(from, index);
+    skipWhitespace();
+  }
+
+  if (source[index] !== '(') {
+    const value = source.slice(match.index + match[0].length).match(/^\s*=\s*([^;\n]+)/)?.[1];
+    return value ? tidy(`${name} = ${value}`) : null;
+  }
+
+  const paramsStart = index;
+  let depth = 0;
+  while (index < source.length) {
     if (source[index] === '(') depth += 1;
-    else if (source[index] === ')') depth -= 1;
+    else if (source[index] === ')') {
+      depth -= 1;
+      if (depth === 0) {
+        index += 1;
+        break;
+      }
+    }
     index += 1;
   }
 
-  const params = source.slice(start, index);
-  const returns = source.slice(index, index + 400).match(/^\s*:\s*([^=]+?)\s*=>/)?.[1]?.trim();
-  const generics = prefix.replace(/^\s*=\s*/, '').trim();
+  const params = source.slice(paramsStart, index);
 
-  return tidy(`${name}${generics}${params}${returns ? `: ${returns}` : ''}`);
+  // Return type: from the `:` after the parameter list to the `=>` that ends it.
+  // Nested parentheses in `((instance: HTMLElement | null) => void)` mean the
+  // first `=>` is not the terminator.
+  let returns = '';
+  let cursor = index;
+  while (cursor < source.length && /\s/.test(source[cursor])) cursor += 1;
+  if (source[cursor] === ':') {
+    const from = cursor + 1;
+    let depth = 0;
+    cursor = from;
+    while (cursor < source.length) {
+      const char = source[cursor];
+      // A `{` at depth 0 opens the function body, so it ends the return type
+      // before it is counted as nesting.
+      if (depth === 0 && char === '{') break;
+      if ('([{'.includes(char)) depth += 1;
+      else if (')]}'.includes(char)) depth -= 1;
+      else if (depth === 0 && char === '=' && source[cursor + 1] === '>') break;
+      cursor += 1;
+    }
+    returns = source.slice(from, cursor).trim();
+  }
+
+  return tidy(`${name}${generics.trim()}${params}${returns ? `: ${returns}` : ''}`);
 }
 
 /** Collapse whitespace and close the gaps TypeScript formatting leaves behind. */
 function tidy(text) {
   return text
     .replace(/\s+/g, ' ')
-    .replace(/\s+\(/g, '(')
     .replace(/\(\s+/g, '(')
     .replace(/<\s+/g, '<')
     .replace(/\s+>/g, '>')
@@ -239,6 +308,21 @@ function tidy(text) {
     .replace(/\s+\)/g, ')')
     .replace(/,\)/g, ')')
     .trim();
+}
+
+function rawDocFor(source, name) {
+  const declaration =
+    new RegExp(`export\\s+(?:const|function)\\s+${name}\\b`).exec(source) ??
+    new RegExp(`(?:^|\\n)\\s*(?:export\\s+)?(?:const|function)\\s+${name}\\b`).exec(source);
+  if (!declaration) return '';
+
+  let cursor = declaration.index - 1;
+  while (cursor >= 0 && /\\s/.test(source[cursor])) cursor -= 1;
+  if (cursor < 1 || source[cursor] !== '/' || source[cursor - 1] !== '*') return '';
+
+  const end = cursor + 1;
+  const start = source.lastIndexOf('/**', end);
+  return start === -1 ? '' : source.slice(start + 3, end - 2);
 }
 
 const slotsOf = (source) => [...new Set([...source.matchAll(/data-slot="([^"]+)"/g)].map(([, slot]) => slot))];
@@ -333,24 +417,42 @@ function hookSection(dir) {
 
   const chunks = [];
 
-  for (const { path: file, source } of files) {
+  for (const { source } of files) {
     const names = exportedNames(source).filter((name) => /^use[A-Z]/.test(name));
     for (const name of names) {
       const doc = docFor(source, name);
       const description = firstSentence(doc);
-
       const signature = signatureOf(source, name) ?? name;
+      const clean = (text) => text.replace(/\s+/g, ' ').trim().replace(/^[-–]\s*/, '');
 
-      const rawDoc = source.match(new RegExp(`/\\*\\*([\\s\\S]*?)\\*/\\s*(?:export\\s+)?(?:const|function)\\s+${name}\\b`))?.[1] ?? '';
-      const params = [...rawDoc.matchAll(/@param\s+(\S+)\s+([^\n*]+)/g)].map(([, param, text]) => `${param}: ${text.trim().replace(/^[-–]\s*/, '')}`);
-      const returns = rawDoc.match(/@returns?\s+([^\n*]+)/)?.[1]?.trim() ?? null;
-      const template = rawDoc.match(/@template\s+(\S+)\s+([^\n*]+)/)?.[1] ?? null;
+      // Tag blocks first: a @param or @returns whose text wraps onto the next
+      // line otherwise arrives cut in half.
+      const tags = rawDocFor(source, name)
+        .split(/(?:^|\n)\s*\*?\s*@/)
+        .slice(1)
+        .map((block) => {
+          const trimmed = block.replace(/\n\s*\*?\s*/g, ' ').trim();
+          const [tag, ...rest] = trimmed.split(/\s+/);
+          return { tag, text: rest.join(' ') };
+        });
+
+      const params = tags
+        .filter((entry) => entry.tag === 'param')
+        .map((entry) => {
+          const stripped = entry.text.replace(/^\{(?:[^{}]|\{[^{}]*\})*\}\s*/, '');
+          const [param, ...text] = stripped.split(/\s+/);
+          return `${param}: ${clean(text.join(' '))}`;
+        });
+
+      const returnsTag = tags.find((entry) => entry.tag === 'returns' || entry.tag === 'return');
+      const returns = returnsTag ? clean(returnsTag.text) : null;
+      const template = tags.find((entry) => entry.tag === 'template')?.text.split(/\s+/)[0] ?? null;
 
       const entry = [`### ${name}`, ''];
       if (description) entry.push(description, '');
       entry.push('```ts', signature.trim(), '```', '');
       if (template) entry.push(`- type param: \`${template}\``);
-      for (const param of params) entry.push(`- ${param}`);
+      for (const param of params) if (param.trim().length > 2) entry.push(`- ${param}`);
       if (returns) entry.push(`- returns: ${returns}`);
       entry.push('');
       chunks.push(entry.join('\n'));
