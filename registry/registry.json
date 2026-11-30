@@ -1,0 +1,159 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "paalstack-sections",
+  "homepage": "https://paalstack.com",
+  "items": [
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "hero",
+      "type": "registry:block",
+      "title": "Hero",
+      "description": "Centred headline, two actions and a trusted-by line that separates proof from logo soup.",
+      "author": "PaalStack",
+      "dependencies": [
+        "@paalstack/react-ui"
+      ],
+      "registryDependencies": [],
+      "meta": {
+        "checksum": "3f261eaabf8f",
+        "section": "Hero"
+      },
+      "files": [
+        {
+          "path": "components/sections/hero.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "components/sections/section.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "features-bento",
+      "type": "registry:block",
+      "title": "Features, bento grid",
+      "description": "Three-column feature grid where one tile spans two columns and carries a preview block.",
+      "author": "PaalStack",
+      "dependencies": [
+        "@paalstack/react-ui"
+      ],
+      "registryDependencies": [],
+      "meta": {
+        "checksum": "afdcddcb744f",
+        "section": "FeatureBento"
+      },
+      "files": [
+        {
+          "path": "components/sections/feature-bento.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "components/sections/section.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "pricing",
+      "type": "registry:block",
+      "title": "Pricing, three tiers",
+      "description": "Three plans on the muted surface, one highlighted with a primary ring, a badge and a solid button.",
+      "author": "PaalStack",
+      "dependencies": [
+        "@paalstack/react-ui"
+      ],
+      "registryDependencies": [],
+      "meta": {
+        "checksum": "c9b382a9d436",
+        "section": "Pricing"
+      },
+      "files": [
+        {
+          "path": "components/sections/pricing.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "components/sections/section.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "testimonials",
+      "type": "registry:block",
+      "title": "Testimonials",
+      "description": "Quote cards with a rating, initial avatar and the role of the person who said it.",
+      "author": "PaalStack",
+      "dependencies": [
+        "@paalstack/react-ui"
+      ],
+      "registryDependencies": [],
+      "meta": {
+        "checksum": "5869de3ac501",
+        "section": "Testimonials"
+      },
+      "files": [
+        {
+          "path": "components/sections/testimonials.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "components/sections/section.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "faq",
+      "type": "registry:block",
+      "title": "FAQ",
+      "description": "Two-column layout: the questions on the left, a single-open accordion on the right, first answer open.",
+      "author": "PaalStack",
+      "dependencies": [
+        "@paalstack/react-ui"
+      ],
+      "registryDependencies": [],
+      "meta": {
+        "checksum": "ebbda9a46a44",
+        "section": "Faq"
+      },
+      "files": [
+        {
+          "path": "components/sections/faq.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "components/sections/section.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "footer",
+      "type": "registry:block",
+      "title": "Footer",
+      "description": "Brand block, three link columns, an email capture band and a legal row.",
+      "author": "PaalStack",
+      "dependencies": [
+        "@paalstack/react-ui"
+      ],
+      "registryDependencies": [],
+      "meta": {
+        "checksum": "2b495bf252b4",
+        "section": "Footer"
+      },
+      "files": [
+        {
+          "path": "components/sections/footer.tsx",
+          "type": "registry:block"
+        }
+      ]
+    }
+  ]
+}

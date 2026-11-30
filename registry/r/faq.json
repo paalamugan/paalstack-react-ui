@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "faq",
+  "type": "registry:block",
+  "title": "FAQ",
+  "description": "Two-column layout: the questions on the left, a single-open accordion on the right, first answer open.",
+  "author": "PaalStack",
+  "dependencies": [
+    "@paalstack/react-ui"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/sections/faq.tsx",
+      "type": "registry:block",
+      "content": "import { Accordion, Button } from '@paalstack/react-ui';\nimport type * as React from 'react';\n\nimport { Section, SectionHeading } from './section';\n\nexport interface FaqItem {\n  question: string;\n  answer: React.ReactNode;\n}\n\nexport interface FaqProps {\n  id?: string;\n  eyebrow?: string;\n  title: React.ReactNode;\n  description?: React.ReactNode;\n  items: FaqItem[];\n  /** Optional closing prompt under the answers. */\n  contact?: { label: string; href: string; prompt?: string };\n}\n\nexport const Faq = ({ id = 'faq', eyebrow, title, description, items, contact }: FaqProps) => (\n  <Section id={id}>\n    <div className=\"grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16\">\n      <div className=\"flex flex-col gap-4\">\n        <SectionHeading align=\"left\" eyebrow={eyebrow} title={title} description={description} />\n        {contact ? (\n          <p className=\"text-sm text-muted-foreground\">\n            {contact.prompt ?? 'Still have a question?'}{' '}\n            <Button asChild variant=\"link\" className=\"h-auto p-0 text-sm\">\n              <a href={contact.href}>{contact.label}</a>\n            </Button>\n          </p>\n        ) : null}\n      </div>\n\n      <Accordion\n        type=\"single\"\n        defaultValue={items.length ? [`faq-${items[0]?.question}`] : undefined}\n        items={items.map((item) => ({\n          value: `faq-${item.question}`,\n          title: <span className=\"text-base font-medium text-foreground\">{item.question}</span>,\n          content: <p className=\"pb-4 text-sm leading-7 text-muted-foreground\">{item.answer}</p>,\n        }))}\n      />\n    </div>\n  </Section>\n);\n"
+    },
+    {
+      "path": "components/sections/section.tsx",
+      "type": "registry:component",
+      "content": "import type * as React from 'react';\n\n/**\n * `cx` rather than the library's `cn`: every file here is copied out of this\n * repository verbatim, and a section should not need an internal helper to\n * compile once it lands in a client project.\n */\nexport const cx = (...classes: Array<string | false | null | undefined>) => classes.filter(Boolean).join(' ');\n\nexport interface SectionProps extends React.HTMLAttributes<HTMLElement> {\n  id?: string;\n  /** Tint the band with the muted surface so consecutive sections separate. */\n  muted?: boolean;\n}\n\nexport const Section = ({ id, muted = false, className, children, ...props }: SectionProps) => (\n  <section\n    id={id}\n    className={cx('w-full border-b border-border py-20 sm:py-24', muted && 'bg-muted', className)}\n    {...props}\n  >\n    <div className=\"mx-auto flex w-full max-w-6xl flex-col gap-12 px-6 lg:px-8\">{children}</div>\n  </section>\n);\n\nexport interface SectionHeadingProps {\n  eyebrow?: string;\n  title: React.ReactNode;\n  description?: React.ReactNode;\n  align?: 'left' | 'center';\n  className?: string;\n}\n\nexport const SectionHeading = ({ eyebrow, title, description, align = 'center', className }: SectionHeadingProps) => (\n  <div\n    className={cx(\n      'flex flex-col gap-4',\n      align === 'center' ? 'items-center text-center' : 'items-start text-left',\n      className,\n    )}\n  >\n    {eyebrow ? <p className=\"text-xs font-semibold tracking-[0.2em] text-primary uppercase\">{eyebrow}</p> : null}\n    <h2 className=\"max-w-3xl text-3xl font-semibold tracking-tight text-foreground sm:text-4xl\">{title}</h2>\n    {description ? <p className=\"max-w-2xl text-base leading-7 text-muted-foreground\">{description}</p> : null}\n  </div>\n);\n"
+    }
+  ],
+  "meta": {
+    "checksum": "ebbda9a46a44",
+    "section": "Faq"
+  }
+}

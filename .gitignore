@@ -38,3 +38,6 @@ scripts/.kb-extract.json
 
 # Local agent tooling: the hermes verify manifest, local-only
 .hermes/
+
+# scratch project the sections registry check compiles in
+.sections-verify

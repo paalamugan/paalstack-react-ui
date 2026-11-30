@@ -1,0 +1,43 @@
+{
+  "name": "paalstack-sections",
+  "homepage": "https://paalstack.com",
+  "author": "PaalStack",
+  "sections": [
+    {
+      "dir": "Hero",
+      "name": "hero",
+      "title": "Hero",
+      "description": "Centred headline, two actions and a trusted-by line that separates proof from logo soup."
+    },
+    {
+      "dir": "FeatureBento",
+      "name": "features-bento",
+      "title": "Features, bento grid",
+      "description": "Three-column feature grid where one tile spans two columns and carries a preview block."
+    },
+    {
+      "dir": "Pricing",
+      "name": "pricing",
+      "title": "Pricing, three tiers",
+      "description": "Three plans on the muted surface, one highlighted with a primary ring, a badge and a solid button."
+    },
+    {
+      "dir": "Testimonials",
+      "name": "testimonials",
+      "title": "Testimonials",
+      "description": "Quote cards with a rating, initial avatar and the role of the person who said it."
+    },
+    {
+      "dir": "Faq",
+      "name": "faq",
+      "title": "FAQ",
+      "description": "Two-column layout: the questions on the left, a single-open accordion on the right, first answer open."
+    },
+    {
+      "dir": "Footer",
+      "name": "footer",
+      "title": "Footer",
+      "description": "Brand block, three link columns, an email capture band and a legal row."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "@paalstack/react-sections",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Page sections built on @paalstack/react-ui primitives, emitted as a shadcn registry",
+  "type": "module",
+  "author": {
+    "name": "Paalamugan",
+    "email": "paalamugan@users.noreply.github.com"
+  },
+  "scripts": {
+    "lint": "eslint ./src --ext ts,tsx --config ../../.eslintrc.cjs --report-unused-disable-directives --max-warnings 0 --cache",
+    "lint:fix": "npm run lint -- --fix",
+    "type-check": "tsc --noEmit",
+    "format": "prettier --write \"**/*.{ts,tsx,md,mdx}\" --cache",
+    "format:check": "prettier --check \"**/*.{ts,tsx,md,mdx}\" --cache",
+    "test": "jest --passWithNoTests"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "engines": {
+    "node": ">=20.12.x"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.1"
+  }
+}

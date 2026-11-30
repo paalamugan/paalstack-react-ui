@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pricing",
+  "type": "registry:block",
+  "title": "Pricing, three tiers",
+  "description": "Three plans on the muted surface, one highlighted with a primary ring, a badge and a solid button.",
+  "author": "PaalStack",
+  "dependencies": [
+    "@paalstack/react-ui"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/sections/pricing.tsx",
+      "type": "registry:block",
+      "content": "import { Badge, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@paalstack/react-ui';\nimport type * as React from 'react';\n\nimport { Section, SectionHeading } from './section';\n\nexport interface PricingPlan {\n  name: string;\n  price: string;\n  cadence?: string;\n  description: string;\n  features: string[];\n  cta?: { label: string; href: string };\n  /** Highlight this plan: primary ring, a badge and a solid button. */\n  featured?: boolean;\n}\n\nexport interface PricingProps {\n  id?: string;\n  eyebrow?: string;\n  title: React.ReactNode;\n  description?: React.ReactNode;\n  plans: PricingPlan[];\n  footnote?: string;\n}\n\nconst CheckIcon = () => (\n  <svg viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\" className=\"mt-0.5 size-4 shrink-0 text-primary\">\n    <path d=\"M4 10.5l4 4 8-9\" stroke=\"currentColor\" strokeWidth=\"1.75\" strokeLinecap=\"round\" strokeLinejoin=\"round\" />\n  </svg>\n);\n\nexport const Pricing = ({ id = 'pricing', eyebrow, title, description, plans, footnote }: PricingProps) => (\n  <Section id={id} muted>\n    <SectionHeading eyebrow={eyebrow} title={title} description={description} />\n\n    <div className=\"grid gap-4 lg:grid-cols-3\">\n      {plans.map((plan) => (\n        <Card key={plan.name} className={plan.featured ? 'ring-2 ring-primary' : undefined}>\n          <CardHeader>\n            <div className=\"flex items-center justify-between gap-2\">\n              <CardTitle>{plan.name}</CardTitle>\n              {plan.featured ? <Badge variant=\"primary\">Most popular</Badge> : null}\n            </div>\n            <CardDescription>{plan.description}</CardDescription>\n            <p className=\"mt-4 flex items-baseline gap-1\">\n              <span className=\"text-4xl font-semibold tracking-tight text-foreground\">{plan.price}</span>\n              {plan.cadence ? <span className=\"text-sm text-muted-foreground\">/{plan.cadence}</span> : null}\n            </p>\n          </CardHeader>\n\n          <CardContent>\n            <ul className=\"flex flex-col gap-3\">\n              {plan.features.map((feature) => (\n                <li key={feature} className=\"flex gap-2.5 text-sm text-muted-foreground\">\n                  <CheckIcon />\n                  <span>{feature}</span>\n                </li>\n              ))}\n            </ul>\n          </CardContent>\n\n          {plan.cta ? (\n            <CardFooter>\n              <Button asChild className=\"w-full\" variant={plan.featured ? 'default' : 'outline'}>\n                <a href={plan.cta.href}>{plan.cta.label}</a>\n              </Button>\n            </CardFooter>\n          ) : null}\n        </Card>\n      ))}\n    </div>\n\n    {footnote ? <p className=\"text-center text-sm text-muted-foreground\">{footnote}</p> : null}\n  </Section>\n);\n"
+    },
+    {
+      "path": "components/sections/section.tsx",
+      "type": "registry:component",
+      "content": "import type * as React from 'react';\n\n/**\n * `cx` rather than the library's `cn`: every file here is copied out of this\n * repository verbatim, and a section should not need an internal helper to\n * compile once it lands in a client project.\n */\nexport const cx = (...classes: Array<string | false | null | undefined>) => classes.filter(Boolean).join(' ');\n\nexport interface SectionProps extends React.HTMLAttributes<HTMLElement> {\n  id?: string;\n  /** Tint the band with the muted surface so consecutive sections separate. */\n  muted?: boolean;\n}\n\nexport const Section = ({ id, muted = false, className, children, ...props }: SectionProps) => (\n  <section\n    id={id}\n    className={cx('w-full border-b border-border py-20 sm:py-24', muted && 'bg-muted', className)}\n    {...props}\n  >\n    <div className=\"mx-auto flex w-full max-w-6xl flex-col gap-12 px-6 lg:px-8\">{children}</div>\n  </section>\n);\n\nexport interface SectionHeadingProps {\n  eyebrow?: string;\n  title: React.ReactNode;\n  description?: React.ReactNode;\n  align?: 'left' | 'center';\n  className?: string;\n}\n\nexport const SectionHeading = ({ eyebrow, title, description, align = 'center', className }: SectionHeadingProps) => (\n  <div\n    className={cx(\n      'flex flex-col gap-4',\n      align === 'center' ? 'items-center text-center' : 'items-start text-left',\n      className,\n    )}\n  >\n    {eyebrow ? <p className=\"text-xs font-semibold tracking-[0.2em] text-primary uppercase\">{eyebrow}</p> : null}\n    <h2 className=\"max-w-3xl text-3xl font-semibold tracking-tight text-foreground sm:text-4xl\">{title}</h2>\n    {description ? <p className=\"max-w-2xl text-base leading-7 text-muted-foreground\">{description}</p> : null}\n  </div>\n);\n"
+    }
+  ],
+  "meta": {
+    "checksum": "c9b382a9d436",
+    "section": "Pricing"
+  }
+}
