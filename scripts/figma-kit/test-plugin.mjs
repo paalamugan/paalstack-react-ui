@@ -18,6 +18,13 @@ import { fileURLToPath } from 'node:url';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const CODE = readFileSync(join(HERE, 'plugin/code.js'), 'utf8');
 
+// Expectations come from the generator's own output, so a token edit never
+// leaves a stale number in this test.
+const TOKENS = JSON.parse(readFileSync(join(HERE, 'tokens.generated.json'), 'utf8')).tokens;
+const TOTAL = TOKENS.length;
+const COLOURS = TOKENS.filter((t) => t.type === 'COLOR').length;
+const DIFFERING = TOKENS.filter((t) => t.type === 'COLOR' && t.light !== t.dark).length;
+
 let seq = 0;
 const nextId = () => `id${++seq}`;
 
@@ -120,8 +127,14 @@ async function main() {
     console.log('\npaid plan (variable modes available)');
     results.push(check('exactly one collection', mock.collections.length === 1, mock.collections.map((c) => c.name).join(', ')));
     results.push(check('two modes named Light and Dark', col.modes.length === 2 && col.modes[0].name === 'Light' && col.modes[1].name === 'Dark'));
-    results.push(check('70 variables created', mock.variables.length === 70, `got ${mock.variables.length}`));
-    results.push(check('52 colour variables', mock.variables.filter((v) => v.resolvedType === 'COLOR').length === 52));
+    results.push(check(`${TOTAL} variables created`, mock.variables.length === TOTAL, `got ${mock.variables.length}`));
+    results.push(
+      check(
+        `${COLOURS} colour variables`,
+        mock.variables.filter((v) => v.resolvedType === 'COLOR').length === COLOURS,
+        `got ${mock.variables.filter((v) => v.resolvedType === 'COLOR').length}`
+      )
+    );
     results.push(
       check(
         'every variable has a value in both modes',
@@ -136,7 +149,7 @@ async function main() {
     await run(mock);
     console.log('\nre-run (idempotency)');
     results.push(check('still one collection', mock.collections.length === 1));
-    results.push(check('still 70 variables', mock.variables.length === 70, `got ${mock.variables.length}`));
+    results.push(check(`still ${TOTAL} variables`, mock.variables.length === TOTAL, `got ${mock.variables.length}`));
   }
 
   // 3. Starter plan: addMode throws, so two single-mode collections.
@@ -148,11 +161,16 @@ async function main() {
     results.push(check('two collections', mock.collections.length === 2, names.join(' + ')));
     const light = mock.collections.find((c) => c.name === 'PaalStack Design Kit');
     const dark = mock.collections.find((c) => c.name === 'PaalStack Design Kit (Dark)');
-    results.push(check('light collection has all 70 variables', mock.variables.filter((v) => v.variableCollectionId === light.id).length === 70));
     results.push(
       check(
-        'dark collection holds only the colours that differ',
-        mock.variables.filter((v) => v.variableCollectionId === dark.id).length === 40,
+        `light collection has all ${TOTAL} variables`,
+        mock.variables.filter((v) => v.variableCollectionId === light.id).length === TOTAL
+      )
+    );
+    results.push(
+      check(
+        `dark collection holds only the ${DIFFERING} colours that differ`,
+        mock.variables.filter((v) => v.variableCollectionId === dark.id).length === DIFFERING,
         `got ${mock.variables.filter((v) => v.variableCollectionId === dark.id).length}`
       )
     );
@@ -160,7 +178,7 @@ async function main() {
 
     await run(mock);
     results.push(check('re-run adds no collections', mock.collections.length === 2));
-    results.push(check('re-run adds no variables', mock.variables.length === 110, `got ${mock.variables.length}`));
+    results.push(check('re-run adds no variables', mock.variables.length === TOTAL + DIFFERING, `got ${mock.variables.length}`));
   }
 
   const failed = results.filter((r) => !r).length;

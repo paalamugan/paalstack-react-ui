@@ -81,6 +81,15 @@
   --color-danger-foreground: var(--danger-foreground);
   --color-danger-soft: var(--danger-soft);
 
+  --color-primary-soft-fg: var(--primary-soft-fg);
+  --color-secondary-soft-fg: var(--secondary-soft-fg);
+  --color-tertiary-soft-fg: var(--tertiary-soft-fg);
+  --color-info-soft-fg: var(--info-soft-fg);
+  --color-success-soft-fg: var(--success-soft-fg);
+  --color-warning-soft-fg: var(--warning-soft-fg);
+  --color-destructive-soft-fg: var(--destructive-soft-fg);
+  --color-danger-soft-fg: var(--danger-soft-fg);
+
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);

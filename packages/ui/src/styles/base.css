@@ -14,7 +14,7 @@
     --muted-foreground: oklch(0.555 0.041 257.44);
     --accent: oklch(0.968 0.007 247.895);
     --accent-foreground: oklch(0.208 0.04 265.727);
-    --destructive: oklch(0.62 0.21 25);
+    --destructive: oklch(0.58 0.2 25);
     --destructive-foreground: oklch(0.99 0 0);
     --border: oklch(0.929 0.013 255.532);
     --input: oklch(0.929 0.013 255.532);
@@ -62,7 +62,7 @@
     --muted-foreground: oklch(0.711 0.035 256.788);
     --accent: oklch(0.28 0.037 259.974);
     --accent-foreground: oklch(0.984 0.003 247.859);
-    --destructive: oklch(0.68 0.2 25);
+    --destructive: oklch(0.58 0.2 25);
     --destructive-foreground: oklch(0.99 0 0);
     --border: oklch(0.28 0.037 259.974);
     --input: oklch(0.28 0.037 259.974);
@@ -77,7 +77,7 @@
     --sidebar: oklch(0.204 0 0);
     --sidebar-foreground: oklch(0.985 0 0);
     --sidebar-primary: oklch(0.81 0.098 251.719);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-primary-foreground: oklch(0.204 0 0);
     --sidebar-accent: oklch(0.27 0 0);
     --sidebar-accent-foreground: oklch(0.985 0 0);
     --sidebar-border: oklch(1 0 0 / 0.1);
@@ -102,7 +102,7 @@
     --tertiary-soft: oklch(0.894 0.055 293.282);
     --destructive-soft: oklch(0.96 0.035 25);
     --accent-soft: oklch(0.928 0.006 264.531);
-    --info: oklch(0.58 0.19 255);
+    --info: oklch(0.559 0.18 255);
     --info-soft: oklch(0.96 0.035 255);
     --info-foreground: oklch(0.99 0 0);
 
@@ -110,38 +110,58 @@
     --warning-soft: oklch(0.97 0.04 90);
     --warning-foreground: oklch(0.25 0.04 70);
 
-    --success: oklch(0.63 0.16 160);
+    --success: oklch(0.526 0.12 160);
     --success-soft: oklch(0.96 0.035 160);
     --success-foreground: oklch(0.99 0 0);
 
     --danger: var(--destructive);
     --danger-foreground: var(--destructive-foreground);
     --danger-soft: var(--destructive-soft);
+
+    /* text that sits on a -soft tint. -soft is the surface, this is the readable
+       text for it; the strong token changes mode, this one changes with the tint */
+    --primary-soft-fg: oklch(0.462 0.16 274.066);
+    --secondary-soft-fg: oklch(0.493 0.012 264.531);
+    --tertiary-soft-fg: oklch(0.486 0.185 293.282);
+    --info-soft-fg: oklch(0.516 0.15 255);
+    --success-soft-fg: oklch(0.498 0.11 160);
+    --warning-soft-fg: oklch(0.528 0.11 70);
+    --destructive-soft-fg: oklch(0.527 0.16 25);
+    --danger-soft-fg: var(--destructive-soft-fg);
   }
 
   .dark {
-    --primary-soft: oklch(0.872 0.061 274.066);
+    --primary-soft: oklch(0.26 0.06 274.066);
     --secondary-soft: oklch(0.407 0.004 264.523);
     --tertiary: oklch(0.491 0.241 292.588);
     --tertiary-foreground: oklch(0.984 0.002 247.84);
-    --tertiary-soft: oklch(0.894 0.055 293.282);
+    --tertiary-soft: oklch(0.26 0.06 293.282);
     --destructive-soft: oklch(0.25 0.06 25);
     --accent-soft: oklch(0.407 0.004 264.523);
-    --info: oklch(0.68 0.18 255);
+    --info: oklch(0.559 0.18 255);
     --info-soft: oklch(0.24 0.055 255);
     --info-foreground: oklch(0.99 0 0);
 
     --warning: oklch(0.78 0.17 70);
     --warning-soft: oklch(0.25 0.055 70);
-    --warning-foreground: oklch(0.99 0 0);
+    --warning-foreground: oklch(0.25 0.04 70);
 
-    --success: oklch(0.7 0.16 160);
+    --success: oklch(0.526 0.12 160);
     --success-soft: oklch(0.23 0.055 160);
     --success-foreground: oklch(0.99 0 0);
 
     --danger: var(--destructive);
     --danger-foreground: var(--destructive-foreground);
     --danger-soft: var(--destructive-soft);
+
+    --primary-soft-fg: oklch(0.76 0.11 274.066);
+    --secondary-soft-fg: oklch(0.92 0.008 264.531);
+    --tertiary-soft-fg: oklch(0.765 0.12 293.282);
+    --info-soft-fg: oklch(0.735 0.1 255);
+    --success-soft-fg: oklch(0.72 0.08 160);
+    --warning-soft-fg: oklch(0.75 0.09 70);
+    --destructive-soft-fg: oklch(0.755 0.1 25);
+    --danger-soft-fg: var(--destructive-soft-fg);
   }
 }
 

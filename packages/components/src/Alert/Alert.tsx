@@ -30,18 +30,18 @@ const alertVariants = cva(
       },
       softBackground: {
         primary:
-          'border-primary-soft/30 bg-primary-soft/30 text-primary [&>svg]:text-primary *:data-[slot=alert-description]:text-primary/90',
+          'border-primary-soft/30 bg-primary-soft/30 text-primary-soft-fg [&>svg]:text-primary-soft-fg *:data-[slot=alert-description]:text-primary-soft-fg/90',
         secondary:
-          'border-secondary-soft/30 bg-secondary-soft/30 text-secondary-foreground [&>svg]:text-secondary-foreground *:data-[slot=alert-description]:text-secondary-foreground',
+          'border-secondary-soft/30 bg-secondary-soft/30 text-secondary-soft-fg [&>svg]:text-secondary-soft-fg *:data-[slot=alert-description]:text-secondary-soft-fg',
         tertiary:
-          'border-tertiary-soft/30 bg-tertiary-soft/30 text-tertiary [&>svg]:text-tertiary *:data-[slot=alert-description]:text-tertiary',
-        info: 'border-info-soft/30 bg-info-soft/30 text-info [&>svg]:text-info *:data-[slot=alert-description]:text-info',
+          'border-tertiary-soft/30 bg-tertiary-soft/30 text-tertiary-soft-fg [&>svg]:text-tertiary-soft-fg *:data-[slot=alert-description]:text-tertiary-soft-fg',
+        info: 'border-info-soft/30 bg-info-soft/30 text-info-soft-fg [&>svg]:text-info-soft-fg *:data-[slot=alert-description]:text-info-soft-fg',
         success:
-          'border-success-soft/30 bg-success-soft/30 text-success [&>svg]:text-success *:data-[slot=alert-description]:text-success',
+          'border-success-soft/30 bg-success-soft/30 text-success-soft-fg [&>svg]:text-success-soft-fg *:data-[slot=alert-description]:text-success-soft-fg',
         warning:
-          'border-warning-soft bg-warning-soft text-warning [&>svg]:text-warning *:data-[slot=alert-description]:text-warning',
+          'border-warning-soft bg-warning-soft text-warning-soft-fg [&>svg]:text-warning-soft-fg *:data-[slot=alert-description]:text-warning-soft-fg',
         danger:
-          'border-danger-soft/30 bg-danger-soft/30 text-danger [&>svg]:text-danger *:data-[slot=alert-description]:text-danger',
+          'border-danger-soft/30 bg-danger-soft/30 text-danger-soft-fg [&>svg]:text-danger-soft-fg *:data-[slot=alert-description]:text-danger-soft-fg',
       },
       solidBackground: {
         primary:

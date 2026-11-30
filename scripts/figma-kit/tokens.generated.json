@@ -3,12 +3,12 @@
     "packages/ui/src/styles/base.css",
     "packages/ui/src/styles/theme.css"
   ],
-  "generatedAt": "2026-11-30T07:47:41.260Z",
+  "generatedAt": "2026-11-30T09:19:04.175Z",
   "summary": {
-    "tokens": 70,
-    "colors": 52,
+    "tokens": 78,
+    "colors": 60,
     "numericOrString": 18,
-    "darkChanged": 40,
+    "darkChanged": 46,
     "clipped": [
       {
         "css": "info-soft",
@@ -23,20 +23,16 @@
         "delta": 0.09074530264329783
       },
       {
-        "css": "info",
-        "delta": 0.04316572346223224
-      },
-      {
-        "css": "success",
-        "delta": 0.028801977470449908
-      },
-      {
         "css": "warning",
         "delta": 0.02254671615485554
       },
       {
         "css": "warning-soft",
         "delta": 0.004760099612349578
+      },
+      {
+        "css": "success",
+        "delta": 0.0011666402547692127
       },
       {
         "css": "success-soft",
@@ -233,10 +229,10 @@
       "type": "COLOR",
       "group": "color",
       "source": "base.css",
-      "rawLight": "oklch(0.62 0.21 25)",
-      "rawDark": "oklch(0.68 0.2 25)",
-      "light": "#ea3c3f",
-      "dark": "#fc5855",
+      "rawLight": "oklch(0.58 0.2 25)",
+      "rawDark": "oklch(0.58 0.2 25)",
+      "light": "#d73337",
+      "dark": "#d73337",
       "alpha": 1,
       "clipDelta": 0
     },
@@ -403,9 +399,9 @@
       "group": "color",
       "source": "base.css",
       "rawLight": "oklch(0.985 0 0)",
-      "rawDark": "oklch(0.985 0 0)",
+      "rawDark": "oklch(0.204 0 0)",
       "light": "#fafafa",
-      "dark": "#fafafa",
+      "dark": "#171717",
       "alpha": 1,
       "clipDelta": 0
     },
@@ -501,9 +497,9 @@
       "group": "color",
       "source": "base.css",
       "rawLight": "oklch(0.872 0.061 274.066)",
-      "rawDark": "oklch(0.872 0.061 274.066)",
+      "rawDark": "oklch(0.26 0.06 274.066)",
       "light": "#c8d3fe",
-      "dark": "#c8d3fe",
+      "dark": "#1b2141",
       "alpha": 1,
       "clipDelta": 0
     },
@@ -553,9 +549,9 @@
       "group": "color",
       "source": "base.css",
       "rawLight": "oklch(0.894 0.055 293.282)",
-      "rawDark": "oklch(0.894 0.055 293.282)",
+      "rawDark": "oklch(0.26 0.06 293.282)",
       "light": "#ddd6fe",
-      "dark": "#ddd6fe",
+      "dark": "#261d3e",
       "alpha": 1,
       "clipDelta": 0
     },
@@ -591,12 +587,12 @@
       "type": "COLOR",
       "group": "color",
       "source": "base.css",
-      "rawLight": "oklch(0.58 0.19 255)",
-      "rawDark": "oklch(0.68 0.18 255)",
-      "light": "#0278e7",
-      "dark": "#3e98ff",
+      "rawLight": "oklch(0.559 0.18 255)",
+      "rawDark": "oklch(0.559 0.18 255)",
+      "light": "#0972da",
+      "dark": "#0972da",
       "alpha": 1,
-      "clipDelta": 0.04316572346223224
+      "clipDelta": 0
     },
     {
       "css": "info-soft",
@@ -657,9 +653,9 @@
       "group": "color",
       "source": "base.css",
       "rawLight": "oklch(0.25 0.04 70)",
-      "rawDark": "oklch(0.99 0 0)",
+      "rawDark": "oklch(0.25 0.04 70)",
       "light": "#2e1e0a",
-      "dark": "#fcfcfc",
+      "dark": "#2e1e0a",
       "alpha": 1,
       "clipDelta": 0
     },
@@ -669,12 +665,12 @@
       "type": "COLOR",
       "group": "color",
       "source": "base.css",
-      "rawLight": "oklch(0.63 0.16 160)",
-      "rawDark": "oklch(0.7 0.16 160)",
-      "light": "#00a566",
-      "dark": "#00bc7b",
+      "rawLight": "oklch(0.526 0.12 160)",
+      "rawDark": "oklch(0.526 0.12 160)",
+      "light": "#007f52",
+      "dark": "#007f52",
       "alpha": 1,
-      "clipDelta": 0.028801977470449908
+      "clipDelta": 0.0011666402547692127
     },
     {
       "css": "success-soft",
@@ -708,10 +704,10 @@
       "type": "COLOR",
       "group": "color",
       "source": "base.css (alias of --destructive)",
-      "rawLight": "oklch(0.62 0.21 25)",
-      "rawDark": "oklch(0.68 0.2 25)",
-      "light": "#ea3c3f",
-      "dark": "#fc5855",
+      "rawLight": "oklch(0.58 0.2 25)",
+      "rawDark": "oklch(0.58 0.2 25)",
+      "light": "#d73337",
+      "dark": "#d73337",
       "alpha": 1,
       "clipDelta": 0
     },
@@ -740,6 +736,110 @@
       "dark": "#3a1412",
       "alpha": 1,
       "clipDelta": 0.09074530264329783
+    },
+    {
+      "css": "primary-soft-fg",
+      "figma": "color/primary-soft-fg",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.462 0.16 274.066)",
+      "rawDark": "oklch(0.76 0.11 274.066)",
+      "light": "#404ab0",
+      "dark": "#9bacf7",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "secondary-soft-fg",
+      "figma": "color/secondary-soft-fg",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.493 0.012 264.531)",
+      "rawDark": "oklch(0.92 0.008 264.531)",
+      "light": "#5e6168",
+      "dark": "#e2e5ea",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "tertiary-soft-fg",
+      "figma": "color/tertiary-soft-fg",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.486 0.185 293.282)",
+      "rawDark": "oklch(0.765 0.12 293.282)",
+      "light": "#683fbc",
+      "dark": "#b6a4f8",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "info-soft-fg",
+      "figma": "color/info-soft-fg",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.516 0.15 255)",
+      "rawDark": "oklch(0.735 0.1 255)",
+      "light": "#1d67bb",
+      "dark": "#7eace7",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "success-soft-fg",
+      "figma": "color/success-soft-fg",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.498 0.11 160)",
+      "rawDark": "oklch(0.72 0.08 160)",
+      "light": "#09754c",
+      "dark": "#77b493",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "warning-soft-fg",
+      "figma": "color/warning-soft-fg",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.528 0.11 70)",
+      "rawDark": "oklch(0.75 0.09 70)",
+      "light": "#935e0d",
+      "dark": "#d3a46e",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "destructive-soft-fg",
+      "figma": "color/destructive-soft-fg",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.527 0.16 25)",
+      "rawDark": "oklch(0.755 0.1 25)",
+      "light": "#b53a38",
+      "dark": "#e8968f",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "danger-soft-fg",
+      "figma": "color/danger-soft-fg",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css (alias of --destructive-soft-fg)",
+      "rawLight": "oklch(0.527 0.16 25)",
+      "rawDark": "oklch(0.755 0.1 25)",
+      "light": "#b53a38",
+      "dark": "#e8968f",
+      "alpha": 1,
+      "clipDelta": 0
     },
     {
       "css": "font-sans",
@@ -970,36 +1070,36 @@
       "fg": "destructive-foreground",
       "bg": "destructive",
       "level": "must",
-      "light": 3.92,
-      "dark": 3.07
+      "light": 4.6,
+      "dark": 4.6
     },
     {
       "fg": "danger-foreground",
       "bg": "danger",
       "level": "must",
-      "light": 3.92,
-      "dark": 3.07
+      "light": 4.6,
+      "dark": 4.6
     },
     {
       "fg": "info-foreground",
       "bg": "info",
       "level": "must",
-      "light": 4.23,
-      "dark": 2.85
+      "light": 4.61,
+      "dark": 4.61
     },
     {
       "fg": "warning-foreground",
       "bg": "warning",
       "level": "must",
       "light": 6.29,
-      "dark": 2.01
+      "dark": 7.79
     },
     {
       "fg": "success-foreground",
       "bg": "success",
       "level": "must",
-      "light": 3.1,
-      "dark": 2.41
+      "light": 4.91,
+      "dark": 4.91
     },
     {
       "fg": "sidebar-foreground",
@@ -1020,21 +1120,21 @@
       "bg": "sidebar-primary",
       "level": "must",
       "light": 17.19,
-      "dark": 1.72
+      "dark": 9.99
     },
     {
       "fg": "foreground",
       "bg": "primary-soft",
       "level": "must",
       "light": 13.49,
-      "dark": 1.42
+      "dark": 14.98
     },
     {
       "fg": "muted-foreground",
       "bg": "primary-soft",
       "level": "info",
       "light": 3.2,
-      "dark": 1.73
+      "dark": 6.12
     },
     {
       "fg": "foreground",
@@ -1055,14 +1155,14 @@
       "bg": "tertiary-soft",
       "level": "must",
       "light": 14.38,
-      "dark": 1.33
+      "dark": 15.08
     },
     {
       "fg": "muted-foreground",
       "bg": "tertiary-soft",
       "level": "info",
       "light": 3.42,
-      "dark": 1.84
+      "dark": 6.16
     },
     {
       "fg": "foreground",
@@ -1161,6 +1261,69 @@
       "level": "info",
       "light": 4.75,
       "dark": 7.81
+    },
+    {
+      "fg": "primary-soft-fg",
+      "bg": "primary-soft/30 over background",
+      "level": "alert",
+      "light": 6.62,
+      "dark": 8.68,
+      "surfaceLight": "#eef2ff",
+      "surfaceDark": "#0a1024"
+    },
+    {
+      "fg": "secondary-soft-fg",
+      "bg": "secondary-soft/30 over background",
+      "level": "alert",
+      "light": 5.81,
+      "dark": 13.47,
+      "surfaceLight": "#f7f8f9",
+      "surfaceDark": "#171c27"
+    },
+    {
+      "fg": "tertiary-soft-fg",
+      "bg": "tertiary-soft/30 over background",
+      "level": "alert",
+      "light": 6.31,
+      "dark": 8.7,
+      "surfaceLight": "#f5f3ff",
+      "surfaceDark": "#0d0f23"
+    },
+    {
+      "fg": "info-soft-fg",
+      "bg": "info-soft/30 over background",
+      "level": "alert",
+      "light": 5.46,
+      "dark": 8.16,
+      "surfaceLight": "#f6fcff",
+      "surfaceDark": "#050f21"
+    },
+    {
+      "fg": "success-soft-fg",
+      "bg": "success-soft/30 over background",
+      "level": "alert",
+      "light": 5.54,
+      "dark": 8.04,
+      "surfaceLight": "#f5fdf9",
+      "surfaceDark": "#011116"
+    },
+    {
+      "fg": "warning-soft-fg",
+      "bg": "warning-soft over background",
+      "level": "alert",
+      "light": 5,
+      "dark": 7.15,
+      "surfaceLight": "#fff5d7",
+      "surfaceDark": "#321c00"
+    },
+    {
+      "fg": "danger-soft-fg",
+      "bg": "danger-soft/30 over background",
+      "level": "alert",
+      "light": 5.55,
+      "dark": 8.46,
+      "surfaceLight": "#fff9f8",
+      "surfaceDark": "#130c16"
     }
   ],
   "skipped": [

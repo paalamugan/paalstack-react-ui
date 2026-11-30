@@ -466,6 +466,41 @@ const MUST_PAIRS = [
   ['sidebar-primary-foreground', 'sidebar-primary'],
 ];
 
+/**
+ * Text on a translucent tint over a page surface: what Alert's soft variants render.
+ * CSS blends alpha in gamma-encoded sRGB, not in linear light, so the mix happens
+ * on the encoded values and the result is decoded back for the luminance maths.
+ * Verified against Chrome: rgba(27,33,65,.3) over #020817 paints #090f24.
+ */
+function composite(surface, alpha, backdrop) {
+  const mixEncoded = (a, b) => clamp01(encodeGamma(a)) * alpha + clamp01(encodeGamma(b)) * (1 - alpha);
+  const decode = (s) => (s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4));
+  const srgb = {
+    r: mixEncoded(surface.linear.r, backdrop.linear.r),
+    g: mixEncoded(surface.linear.g, backdrop.linear.g),
+    b: mixEncoded(surface.linear.b, backdrop.linear.b),
+  };
+  const hex = `#${['r', 'g', 'b']
+    .map((k) => Math.round(clamp01(srgb[k]) * 255).toString(16).padStart(2, '0'))
+    .join('')}`;
+  return { linear: { r: decode(srgb.r), g: decode(srgb.g), b: decode(srgb.b) }, alpha: 1, hex };
+}
+
+/**
+ * Alert's soft variants, as Alert.tsx actually renders them: text-<variant> on
+ * bg-<variant>-soft at 30% (warning uses the tint at full strength). This is the
+ * only real consumer of the -soft family, so these are the pairs that matter.
+ */
+const ALERT_TINTS = [
+  ['primary', 'primary-soft-fg', 0.3],
+  ['secondary', 'secondary-soft-fg', 0.3],
+  ['tertiary', 'tertiary-soft-fg', 0.3],
+  ['info', 'info-soft-fg', 0.3],
+  ['success', 'success-soft-fg', 0.3],
+  ['warning', 'warning-soft-fg', 1],
+  ['danger', 'danger-soft-fg', 0.3],
+];
+
 function runContrast(tokens) {
   const byCss = new Map(tokens.filter((t) => t.type === 'COLOR').map((t) => [t.css, t]));
   const pairs = [];
@@ -485,7 +520,7 @@ function runContrast(tokens) {
 
   for (const [fg, bg] of MUST_PAIRS) push(fg, bg, 'must');
 
-  // Body or heading text on every soft tint: foreground must pass.
+  // Body or heading text on a full-strength tint.
   for (const t of tokens) {
     if (t.type === 'COLOR' && /-soft$/.test(t.css)) {
       push('foreground', t.css, 'must');
@@ -494,6 +529,25 @@ function runContrast(tokens) {
   }
   push('muted-foreground', 'muted', 'info');
   push('muted-foreground', 'card', 'info');
+
+  // Shipped alert tints, measured the way the component builds the surface.
+  for (const [variant, textCss, alpha] of ALERT_TINTS) {
+    const tint = byCss.get(`${variant}-soft`);
+    const text = byCss.get(textCss);
+    const page = byCss.get('background');
+    if (!tint || !text || !page) continue;
+    const lightSurface = composite(tint.light, alpha, page.light);
+    const darkSurface = composite(tint.dark, alpha, page.dark);
+    pairs.push({
+      fg: textCss,
+      bg: `${variant}-soft${alpha === 1 ? '' : `/${alpha * 100}`} over background`,
+      level: 'alert',
+      light: Number(contrast(text.light, lightSurface).toFixed(2)),
+      dark: Number(contrast(text.dark, darkSurface).toFixed(2)),
+      surfaceLight: lightSurface.hex,
+      surfaceDark: darkSurface.hex,
+    });
+  }
 
   return pairs;
 }
@@ -547,7 +601,7 @@ function run() {
   writePreview(tokens, pairs);
   report(tokens, pairs, skipped, shadowPresets, summary);
 
-  const failures = pairs.filter((p) => p.level === 'must' && (p.light < 4.5 || p.dark < 4.5));
+  const failures = pairs.filter((p) => p.level !== 'info' && (p.light < 4.5 || p.dark < 4.5));
   return failures.length > 0 ? 1 : 0;
 }
 
@@ -820,8 +874,8 @@ function report(tokens, pairs, skipped, shadowPresets, summary) {
     for (const t of others) console.log(`  --${t.css.padEnd(18)} ${t.light.number ?? t.light.string}`);
   }
 
-  const must = pairs.filter((p) => p.level === 'must');
-  const fails = must.filter((p) => p.light < 4.5 || p.dark < 4.5);
+  const gated = pairs.filter((p) => p.level !== 'info');
+  const fails = gated.filter((p) => p.light < 4.5 || p.dark < 4.5);
   const warns = pairs.filter((p) => p.level === 'info' && (p.light < 4.5 || p.dark < 4.5));
 
   console.log('\nsummary');
@@ -834,8 +888,18 @@ function report(tokens, pairs, skipped, shadowPresets, summary) {
         : 'none'
     }`
   );
-  console.log(`  AA must-pairs     ${must.length - fails.length}/${must.length} pass`);
+  console.log(`  AA gated pairs    ${gated.length - fails.length}/${gated.length} pass`);
 
+  const alerts = pairs.filter((p) => p.level === 'alert');
+  if (alerts.length && !QUIET) {
+    console.log('\nalert soft tints, measured as Alert.tsx builds them (30% tint over background)');
+    for (const a of alerts) {
+      const mark = a.light >= 4.5 && a.dark >= 4.5 ? 'pass' : 'FAIL';
+      console.log(
+        `  ${'text-' + a.fg.padEnd(22)} on ${a.bg}\n    light ${a.surfaceLight} ${a.light}:1, dark ${a.surfaceDark} ${a.dark}:1  ${mark}`
+      );
+    }
+  }
   if (fails.length) {
     console.log('\nAA FAILURES — these pairs are below 4.5:1 in the library as it stands');
     for (const f of fails) console.log(`  --${f.fg} on --${f.bg}: light ${f.light}:1, dark ${f.dark}:1`);

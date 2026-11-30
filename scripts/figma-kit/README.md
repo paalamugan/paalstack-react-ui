@@ -59,35 +59,42 @@ enforce, and it runs before the design file can quietly disagree with the code.
 Muted text on a tint is measured and reported but not gated, because that
 combination is accepted and handled by stepping the text up to `foreground`.
 
-Current state of the tokens, from the last run:
+The gate measures three kinds of pair: page surfaces (`foreground` on
+`background`, `card`, `popover`), text on a full-strength tint, and the alert
+tints measured the way `Alert.tsx` builds them, since that component is the only
+consumer of the `-soft` family. Alert builds its surface as
+`bg-<variant>-soft` at 30% opacity over the page, so the composite is what gets
+measured, not the tint on its own. The blend happens in gamma-encoded sRGB because
+that is what CSS does; a linear-light blend reports surfaces the browser never
+paints (checked against Chrome: `rgba(27,33,65,.3)` over `#020817` paints
+`#090f24`).
 
-- 70 variables, 52 of them colour. 40 colours differ between light and dark.
-- 18 of 26 gated pairs pass.
+Current state, from the last run: 78 variables (60 colour, 18 scale), 46 of 60
+colours differing between light and dark, 33 of 33 gated pairs passing.
 
-Failing in both modes: `--destructive-foreground` on `--destructive` (3.92 and
-3.07), `--success-foreground` on `--success` (3.10 and 2.41), and the same pair
-through the `--danger` alias.
+The palette pass cleared the last of the failures:
 
-Failing in dark only: `--info-foreground` on `--info` (2.85),
-`--warning-foreground` on `--warning` (2.01), `--sidebar-primary-foreground` on
-`--sidebar-primary` (1.72).
-
-Two of these look like token bugs rather than judgement calls, because the dark
-value is a copy of the light one:
-
-- `--primary-soft` is `oklch(0.872 0.061 274.066)` in both themes, so `foreground`
-  on it reads at 1.42:1 in dark. Every other `-soft` token darkens.
-- `--tertiary-soft` is `oklch(0.894 0.055 293.282)` in both themes, 1.33:1 in
-  dark.
-
-Fixing those two is a `base.css` change, not a kit change. Until they are fixed
-the kit will faithfully reproduce them, which is the point of generating it
-instead of drawing it.
+- `--primary-soft` and `--tertiary-soft` were copies of their light values in dark.
+  They now follow the `-soft` family at `oklch(0.26 _)`, taking `foreground` on
+  them from 1.42:1 and 1.33:1 to 15.8:1 and 15.9:1.
+- `--destructive`, `--success` and `--info` sit at the lightest lightness that
+  still carries white text at 4.5:1, in both modes. White on the old fills read
+  3.92 / 3.10 / 4.23 in light and 3.07 / 2.41 / 2.85 in dark.
+- `--warning-foreground` is dark in both modes. White on `#fba100` read 2.01:1.
+- `--sidebar-primary-foreground` is dark in dark mode, where near-white text on
+  the light blue fill read 1.72:1.
+- the `-soft-fg` family is new: primary, secondary, tertiary, info, success,
+  warning and danger each get a text colour sized for their tint. A tint and the
+  strong token it derives from cannot be both a fill and its own readable text,
+  which is why the alerts had no correct value to point at. `Alert` now uses
+  `text-<variant>-soft-fg` on its soft variants, and all seven measure 5.0:1 or
+  better in both modes.
 
 ## Colour conversion
 
 `oklch()` is converted with the CSS Color 4 OKLab matrices and clamped into
-sRGB. Eight tokens sit outside sRGB and are clamped; the report prints the
-overflow per token. Values were checked against Chrome's own rendering of the
+sRGB. Five tokens sit outside sRGB and are clamped (`--info-soft`,
+`--destructive-soft`, `--danger-soft`, `--warning`, `--warning-soft`); the report
+prints the overflow per token. Values were checked against Chrome's own rendering of the
 same strings, 104 light and dark values, all within one 8-bit step, and Figma
 receives the unrounded float so the difference never reaches the design file.
