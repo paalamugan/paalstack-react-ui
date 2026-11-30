@@ -98,6 +98,9 @@ jobs:
               || gh issue create --title "$title" --body "$body"
           fi
           echo "::error title=npm publish is broken::$PROBLEMS"
+          # The annotation alone leaves the run green, and a scheduled job that
+          # never goes red is a scheduled job nobody reads.
+          exit 1
 
       - name: Close the issue once publishing works again
         if: steps.check.outputs.problems == ''
