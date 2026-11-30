@@ -1,0 +1,9 @@
+{
+  "name": "PaalStack Design Kit",
+  "id": "paalstack-design-kit-tokens",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": [
+    "figma"
+  ]
+}

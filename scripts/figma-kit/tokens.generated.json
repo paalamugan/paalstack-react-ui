@@ -1,0 +1,1230 @@
+{
+  "generatedFrom": [
+    "packages/ui/src/styles/base.css",
+    "packages/ui/src/styles/theme.css"
+  ],
+  "generatedAt": "2026-11-30T07:47:41.260Z",
+  "summary": {
+    "tokens": 70,
+    "colors": 52,
+    "numericOrString": 18,
+    "darkChanged": 40,
+    "clipped": [
+      {
+        "css": "info-soft",
+        "delta": 0.09862355266887368
+      },
+      {
+        "css": "destructive-soft",
+        "delta": 0.09074530264329783
+      },
+      {
+        "css": "danger-soft",
+        "delta": 0.09074530264329783
+      },
+      {
+        "css": "info",
+        "delta": 0.04316572346223224
+      },
+      {
+        "css": "success",
+        "delta": 0.028801977470449908
+      },
+      {
+        "css": "warning",
+        "delta": 0.02254671615485554
+      },
+      {
+        "css": "warning-soft",
+        "delta": 0.004760099612349578
+      },
+      {
+        "css": "success-soft",
+        "delta": 0.0006545264321068198
+      }
+    ]
+  },
+  "tokens": [
+    {
+      "css": "background",
+      "figma": "color/background",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(1 0 0)",
+      "rawDark": "oklch(0.137 0.036 258.526)",
+      "light": "#ffffff",
+      "dark": "#020817",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "foreground",
+      "figma": "color/foreground",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.137 0.036 258.526)",
+      "rawDark": "oklch(0.984 0.003 247.859)",
+      "light": "#020817",
+      "dark": "#f8fafc",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "card",
+      "figma": "color/card",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(1 0 0)",
+      "rawDark": "oklch(0.137 0.036 258.526)",
+      "light": "#ffffff",
+      "dark": "#020817",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "card-foreground",
+      "figma": "color/card-foreground",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.137 0.036 258.526)",
+      "rawDark": "oklch(0.984 0.003 247.859)",
+      "light": "#020817",
+      "dark": "#f8fafc",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "popover",
+      "figma": "color/popover",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(1 0 0)",
+      "rawDark": "oklch(0.137 0.036 258.526)",
+      "light": "#ffffff",
+      "dark": "#020817",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "popover-foreground",
+      "figma": "color/popover-foreground",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.137 0.036 258.526)",
+      "rawDark": "oklch(0.984 0.003 247.859)",
+      "light": "#020817",
+      "dark": "#f8fafc",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "primary",
+      "figma": "color/primary",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.488 0.217 264.388)",
+      "rawDark": "oklch(0.488 0.217 264.388)",
+      "light": "#1d4ed8",
+      "dark": "#1d4ed8",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "primary-foreground",
+      "figma": "color/primary-foreground",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.984 0.003 247.859)",
+      "rawDark": "oklch(0.984 0.003 247.859)",
+      "light": "#f8fafc",
+      "dark": "#f8fafc",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "secondary",
+      "figma": "color/secondary",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.968 0.007 247.895)",
+      "rawDark": "oklch(0.28 0.037 259.974)",
+      "light": "#f1f5f9",
+      "dark": "#1e293b",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "secondary-foreground",
+      "figma": "color/secondary-foreground",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.208 0.04 265.727)",
+      "rawDark": "oklch(0.984 0.003 247.859)",
+      "light": "#0f172a",
+      "dark": "#f8fafc",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "muted",
+      "figma": "color/muted",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.968 0.007 247.895)",
+      "rawDark": "oklch(0.28 0.037 259.974)",
+      "light": "#f1f5f9",
+      "dark": "#1e293b",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "muted-foreground",
+      "figma": "color/muted-foreground",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.555 0.041 257.44)",
+      "rawDark": "oklch(0.711 0.035 256.788)",
+      "light": "#64748b",
+      "dark": "#94a3b8",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "accent",
+      "figma": "color/accent",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.968 0.007 247.895)",
+      "rawDark": "oklch(0.28 0.037 259.974)",
+      "light": "#f1f5f9",
+      "dark": "#1e293b",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "accent-foreground",
+      "figma": "color/accent-foreground",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.208 0.04 265.727)",
+      "rawDark": "oklch(0.984 0.003 247.859)",
+      "light": "#0f172a",
+      "dark": "#f8fafc",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "destructive",
+      "figma": "color/destructive",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.62 0.21 25)",
+      "rawDark": "oklch(0.68 0.2 25)",
+      "light": "#ea3c3f",
+      "dark": "#fc5855",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "destructive-foreground",
+      "figma": "color/destructive-foreground",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.99 0 0)",
+      "rawDark": "oklch(0.99 0 0)",
+      "light": "#fcfcfc",
+      "dark": "#fcfcfc",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "border",
+      "figma": "color/border",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.929 0.013 255.532)",
+      "rawDark": "oklch(0.28 0.037 259.974)",
+      "light": "#e2e8f0",
+      "dark": "#1e293b",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "input",
+      "figma": "color/input",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.929 0.013 255.532)",
+      "rawDark": "oklch(0.28 0.037 259.974)",
+      "light": "#e2e8f0",
+      "dark": "#1e293b",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "ring",
+      "figma": "color/ring",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.488 0.217 264.388)",
+      "rawDark": "oklch(0.488 0.217 264.388)",
+      "light": "#1d4ed8",
+      "dark": "#1d4ed8",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "chart-1",
+      "figma": "color/chart-1",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.637 0.208 25.331)",
+      "rawDark": "oklch(0.711 0.166 22.216)",
+      "light": "#ef4444",
+      "dark": "#f87171",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "chart-2",
+      "figma": "color/chart-2",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.696 0.149 162.48)",
+      "rawDark": "oklch(0.773 0.153 163.223)",
+      "light": "#11b981",
+      "dark": "#35d399",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "chart-3",
+      "figma": "color/chart-3",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.769 0.165 70.08)",
+      "rawDark": "oklch(0.837 0.164 84.429)",
+      "light": "#f59e09",
+      "dark": "#fbbf25",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "chart-4",
+      "figma": "color/chart-4",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.685 0.148 237.323)",
+      "rawDark": "oklch(0.754 0.139 232.661)",
+      "light": "#0ea5e9",
+      "dark": "#38bdf8",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "chart-5",
+      "figma": "color/chart-5",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.606 0.219 292.717)",
+      "rawDark": "oklch(0.709 0.159 293.541)",
+      "light": "#8b5cf6",
+      "dark": "#a78bfa",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "sidebar",
+      "figma": "color/sidebar",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.985 0 0)",
+      "rawDark": "oklch(0.204 0 0)",
+      "light": "#fafafa",
+      "dark": "#171717",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "sidebar-foreground",
+      "figma": "color/sidebar-foreground",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.146 0 0)",
+      "rawDark": "oklch(0.985 0 0)",
+      "light": "#0a0a0a",
+      "dark": "#fafafa",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "sidebar-primary",
+      "figma": "color/sidebar-primary",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.204 0 0)",
+      "rawDark": "oklch(0.81 0.098 251.719)",
+      "light": "#171717",
+      "dark": "#92c5ff",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "sidebar-primary-foreground",
+      "figma": "color/sidebar-primary-foreground",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.985 0 0)",
+      "rawDark": "oklch(0.985 0 0)",
+      "light": "#fafafa",
+      "dark": "#fafafa",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "sidebar-accent",
+      "figma": "color/sidebar-accent",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.97 0 0)",
+      "rawDark": "oklch(0.27 0 0)",
+      "light": "#f5f5f5",
+      "dark": "#262626",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "sidebar-accent-foreground",
+      "figma": "color/sidebar-accent-foreground",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.204 0 0)",
+      "rawDark": "oklch(0.985 0 0)",
+      "light": "#171717",
+      "dark": "#fafafa",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "sidebar-border",
+      "figma": "color/sidebar-border",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.923 0 0)",
+      "rawDark": "oklch(1 0 0 / 0.1)",
+      "light": "#e5e5e5",
+      "dark": "#ffffff1a",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "sidebar-ring",
+      "figma": "color/sidebar-ring",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.555 0 0)",
+      "rawDark": "oklch(0.555 0 0)",
+      "light": "#737373",
+      "dark": "#737373",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "radius",
+      "figma": "radius/radius",
+      "type": "FLOAT",
+      "group": "radius",
+      "source": "base.css",
+      "rawLight": "0.5rem",
+      "light": 8,
+      "dark": 8
+    },
+    {
+      "css": "font-inter",
+      "figma": "font/inter",
+      "type": "STRING",
+      "group": "font",
+      "source": "base.css",
+      "rawLight": "'Inter', 'Inter Fallback'",
+      "light": "Inter, Inter Fallback",
+      "dark": "Inter, Inter Fallback"
+    },
+    {
+      "css": "shadow-color",
+      "figma": "color/shadow-color",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.872 0.01 258.338)",
+      "rawDark": "oklch(0.373 0.034 259.733)",
+      "light": "#d1d5dc",
+      "dark": "#364153",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "primary-soft",
+      "figma": "color/primary-soft",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.872 0.061 274.066)",
+      "rawDark": "oklch(0.872 0.061 274.066)",
+      "light": "#c8d3fe",
+      "dark": "#c8d3fe",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "secondary-soft",
+      "figma": "color/secondary-soft",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.928 0.006 264.531)",
+      "rawDark": "oklch(0.407 0.004 264.523)",
+      "light": "#e5e7eb",
+      "dark": "#48494c",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "tertiary",
+      "figma": "color/tertiary",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.541 0.247 292.951)",
+      "rawDark": "oklch(0.491 0.241 292.588)",
+      "light": "#7c3aed",
+      "dark": "#6d28d9",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "tertiary-foreground",
+      "figma": "color/tertiary-foreground",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.984 0.002 247.84)",
+      "rawDark": "oklch(0.984 0.002 247.84)",
+      "light": "#f9fafb",
+      "dark": "#f9fafb",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "tertiary-soft",
+      "figma": "color/tertiary-soft",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.894 0.055 293.282)",
+      "rawDark": "oklch(0.894 0.055 293.282)",
+      "light": "#ddd6fe",
+      "dark": "#ddd6fe",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "destructive-soft",
+      "figma": "color/destructive-soft",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.96 0.035 25)",
+      "rawDark": "oklch(0.25 0.06 25)",
+      "light": "#ffe9e6",
+      "dark": "#3a1412",
+      "alpha": 1,
+      "clipDelta": 0.09074530264329783
+    },
+    {
+      "css": "accent-soft",
+      "figma": "color/accent-soft",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.928 0.006 264.531)",
+      "rawDark": "oklch(0.407 0.004 264.523)",
+      "light": "#e5e7eb",
+      "dark": "#48494c",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "info",
+      "figma": "color/info",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.58 0.19 255)",
+      "rawDark": "oklch(0.68 0.18 255)",
+      "light": "#0278e7",
+      "dark": "#3e98ff",
+      "alpha": 1,
+      "clipDelta": 0.04316572346223224
+    },
+    {
+      "css": "info-soft",
+      "figma": "color/info-soft",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.96 0.035 255)",
+      "rawDark": "oklch(0.24 0.055 255)",
+      "light": "#e3f4ff",
+      "dark": "#0b2039",
+      "alpha": 1,
+      "clipDelta": 0.09862355266887368
+    },
+    {
+      "css": "info-foreground",
+      "figma": "color/info-foreground",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.99 0 0)",
+      "rawDark": "oklch(0.99 0 0)",
+      "light": "#fcfcfc",
+      "dark": "#fcfcfc",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "warning",
+      "figma": "color/warning",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.72 0.17 70)",
+      "rawDark": "oklch(0.78 0.17 70)",
+      "light": "#e68d00",
+      "dark": "#fba100",
+      "alpha": 1,
+      "clipDelta": 0.02254671615485554
+    },
+    {
+      "css": "warning-soft",
+      "figma": "color/warning-soft",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.97 0.04 90)",
+      "rawDark": "oklch(0.25 0.055 70)",
+      "light": "#fff5d7",
+      "dark": "#321c00",
+      "alpha": 1,
+      "clipDelta": 0.004760099612349578
+    },
+    {
+      "css": "warning-foreground",
+      "figma": "color/warning-foreground",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.25 0.04 70)",
+      "rawDark": "oklch(0.99 0 0)",
+      "light": "#2e1e0a",
+      "dark": "#fcfcfc",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "success",
+      "figma": "color/success",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.63 0.16 160)",
+      "rawDark": "oklch(0.7 0.16 160)",
+      "light": "#00a566",
+      "dark": "#00bc7b",
+      "alpha": 1,
+      "clipDelta": 0.028801977470449908
+    },
+    {
+      "css": "success-soft",
+      "figma": "color/success-soft",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.96 0.035 160)",
+      "rawDark": "oklch(0.23 0.055 160)",
+      "light": "#dffaea",
+      "dark": "#002414",
+      "alpha": 1,
+      "clipDelta": 0.0006545264321068198
+    },
+    {
+      "css": "success-foreground",
+      "figma": "color/success-foreground",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css",
+      "rawLight": "oklch(0.99 0 0)",
+      "rawDark": "oklch(0.99 0 0)",
+      "light": "#fcfcfc",
+      "dark": "#fcfcfc",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "danger",
+      "figma": "color/danger",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css (alias of --destructive)",
+      "rawLight": "oklch(0.62 0.21 25)",
+      "rawDark": "oklch(0.68 0.2 25)",
+      "light": "#ea3c3f",
+      "dark": "#fc5855",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "danger-foreground",
+      "figma": "color/danger-foreground",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css (alias of --destructive-foreground)",
+      "rawLight": "oklch(0.99 0 0)",
+      "rawDark": "oklch(0.99 0 0)",
+      "light": "#fcfcfc",
+      "dark": "#fcfcfc",
+      "alpha": 1,
+      "clipDelta": 0
+    },
+    {
+      "css": "danger-soft",
+      "figma": "color/danger-soft",
+      "type": "COLOR",
+      "group": "color",
+      "source": "base.css (alias of --destructive-soft)",
+      "rawLight": "oklch(0.96 0.035 25)",
+      "rawDark": "oklch(0.25 0.06 25)",
+      "light": "#ffe9e6",
+      "dark": "#3a1412",
+      "alpha": 1,
+      "clipDelta": 0.09074530264329783
+    },
+    {
+      "css": "font-sans",
+      "figma": "font/sans",
+      "type": "STRING",
+      "group": "font",
+      "source": "theme.css",
+      "rawLight": "var(--font-inter, ui-sans-serif, system-ui, sans-serif)",
+      "light": "ui-sans-serif, system-ui, sans-serif",
+      "dark": "ui-sans-serif, system-ui, sans-serif"
+    },
+    {
+      "css": "font-mono",
+      "figma": "font/mono",
+      "type": "STRING",
+      "group": "font",
+      "source": "theme.css",
+      "rawLight": "'ui-monospace', 'SFMono-Regular', monospace",
+      "light": "ui-monospace, SFMono-Regular, monospace",
+      "dark": "ui-monospace, SFMono-Regular, monospace"
+    },
+    {
+      "css": "font-serif",
+      "figma": "font/serif",
+      "type": "STRING",
+      "group": "font",
+      "source": "theme.css",
+      "rawLight": "'ui-serif', 'Georgia', serif",
+      "light": "ui-serif, Georgia, serif",
+      "dark": "ui-serif, Georgia, serif"
+    },
+    {
+      "css": "radius-sm",
+      "figma": "radius/radius-sm",
+      "type": "FLOAT",
+      "group": "radius",
+      "source": "theme.css",
+      "rawLight": "calc(var(--radius) - 4px)",
+      "light": 4,
+      "dark": 4
+    },
+    {
+      "css": "radius-md",
+      "figma": "radius/radius-md",
+      "type": "FLOAT",
+      "group": "radius",
+      "source": "theme.css",
+      "rawLight": "calc(var(--radius) - 2px)",
+      "light": 6,
+      "dark": 6
+    },
+    {
+      "css": "radius-lg",
+      "figma": "radius/radius-lg",
+      "type": "FLOAT",
+      "group": "radius",
+      "source": "theme.css",
+      "rawLight": "var(--radius)",
+      "light": 8,
+      "dark": 8
+    },
+    {
+      "css": "radius-xl",
+      "figma": "radius/radius-xl",
+      "type": "FLOAT",
+      "group": "radius",
+      "source": "theme.css",
+      "rawLight": "calc(var(--radius) + 4px)",
+      "light": 12,
+      "dark": 12
+    },
+    {
+      "css": "spacing",
+      "figma": "spacing/unit",
+      "type": "FLOAT",
+      "group": "spacing",
+      "source": "theme.css",
+      "rawLight": "0.25rem",
+      "light": 4,
+      "dark": 4
+    },
+    {
+      "css": "spacing-84",
+      "figma": "spacing/84",
+      "type": "FLOAT",
+      "group": "spacing",
+      "source": "theme.css",
+      "rawLight": "21rem",
+      "light": 336,
+      "dark": 336
+    },
+    {
+      "css": "spacing-88",
+      "figma": "spacing/88",
+      "type": "FLOAT",
+      "group": "spacing",
+      "source": "theme.css",
+      "rawLight": "22rem",
+      "light": 352,
+      "dark": 352
+    },
+    {
+      "css": "spacing-108",
+      "figma": "spacing/108",
+      "type": "FLOAT",
+      "group": "spacing",
+      "source": "theme.css",
+      "rawLight": "27rem",
+      "light": 432,
+      "dark": 432
+    },
+    {
+      "css": "breakpoint-xl",
+      "figma": "breakpoint/xl",
+      "type": "FLOAT",
+      "group": "breakpoint",
+      "source": "theme.css",
+      "rawLight": "1440px",
+      "light": 1440,
+      "dark": 1440
+    },
+    {
+      "css": "breakpoint-lg",
+      "figma": "breakpoint/lg",
+      "type": "FLOAT",
+      "group": "breakpoint",
+      "source": "theme.css",
+      "rawLight": "1200px",
+      "light": 1200,
+      "dark": 1200
+    },
+    {
+      "css": "breakpoint-md",
+      "figma": "breakpoint/md",
+      "type": "FLOAT",
+      "group": "breakpoint",
+      "source": "theme.css",
+      "rawLight": "992px",
+      "light": 992,
+      "dark": 992
+    },
+    {
+      "css": "breakpoint-sm",
+      "figma": "breakpoint/sm",
+      "type": "FLOAT",
+      "group": "breakpoint",
+      "source": "theme.css",
+      "rawLight": "768px",
+      "light": 768,
+      "dark": 768
+    },
+    {
+      "css": "breakpoint-xs",
+      "figma": "breakpoint/xs",
+      "type": "FLOAT",
+      "group": "breakpoint",
+      "source": "theme.css",
+      "rawLight": "481px",
+      "light": 481,
+      "dark": 481
+    }
+  ],
+  "contrast": [
+    {
+      "fg": "foreground",
+      "bg": "background",
+      "level": "must",
+      "light": 19.99,
+      "dark": 19.1
+    },
+    {
+      "fg": "foreground",
+      "bg": "card",
+      "level": "must",
+      "light": 19.99,
+      "dark": 19.1
+    },
+    {
+      "fg": "foreground",
+      "bg": "popover",
+      "level": "must",
+      "light": 19.99,
+      "dark": 19.1
+    },
+    {
+      "fg": "card-foreground",
+      "bg": "card",
+      "level": "must",
+      "light": 19.99,
+      "dark": 19.1
+    },
+    {
+      "fg": "popover-foreground",
+      "bg": "popover",
+      "level": "must",
+      "light": 19.99,
+      "dark": 19.1
+    },
+    {
+      "fg": "primary-foreground",
+      "bg": "primary",
+      "level": "must",
+      "light": 6.41,
+      "dark": 6.41
+    },
+    {
+      "fg": "secondary-foreground",
+      "bg": "secondary",
+      "level": "must",
+      "light": 16.27,
+      "dark": 13.95
+    },
+    {
+      "fg": "tertiary-foreground",
+      "bg": "tertiary",
+      "level": "must",
+      "light": 5.45,
+      "dark": 6.78
+    },
+    {
+      "fg": "accent-foreground",
+      "bg": "accent",
+      "level": "must",
+      "light": 16.27,
+      "dark": 13.95
+    },
+    {
+      "fg": "destructive-foreground",
+      "bg": "destructive",
+      "level": "must",
+      "light": 3.92,
+      "dark": 3.07
+    },
+    {
+      "fg": "danger-foreground",
+      "bg": "danger",
+      "level": "must",
+      "light": 3.92,
+      "dark": 3.07
+    },
+    {
+      "fg": "info-foreground",
+      "bg": "info",
+      "level": "must",
+      "light": 4.23,
+      "dark": 2.85
+    },
+    {
+      "fg": "warning-foreground",
+      "bg": "warning",
+      "level": "must",
+      "light": 6.29,
+      "dark": 2.01
+    },
+    {
+      "fg": "success-foreground",
+      "bg": "success",
+      "level": "must",
+      "light": 3.1,
+      "dark": 2.41
+    },
+    {
+      "fg": "sidebar-foreground",
+      "bg": "sidebar",
+      "level": "must",
+      "light": 18.93,
+      "dark": 17.19
+    },
+    {
+      "fg": "sidebar-accent-foreground",
+      "bg": "sidebar-accent",
+      "level": "must",
+      "light": 16.46,
+      "dark": 14.43
+    },
+    {
+      "fg": "sidebar-primary-foreground",
+      "bg": "sidebar-primary",
+      "level": "must",
+      "light": 17.19,
+      "dark": 1.72
+    },
+    {
+      "fg": "foreground",
+      "bg": "primary-soft",
+      "level": "must",
+      "light": 13.49,
+      "dark": 1.42
+    },
+    {
+      "fg": "muted-foreground",
+      "bg": "primary-soft",
+      "level": "info",
+      "light": 3.2,
+      "dark": 1.73
+    },
+    {
+      "fg": "foreground",
+      "bg": "secondary-soft",
+      "level": "must",
+      "light": 16.17,
+      "dark": 8.54
+    },
+    {
+      "fg": "muted-foreground",
+      "bg": "secondary-soft",
+      "level": "info",
+      "light": 3.84,
+      "dark": 3.49
+    },
+    {
+      "fg": "foreground",
+      "bg": "tertiary-soft",
+      "level": "must",
+      "light": 14.38,
+      "dark": 1.33
+    },
+    {
+      "fg": "muted-foreground",
+      "bg": "tertiary-soft",
+      "level": "info",
+      "light": 3.42,
+      "dark": 1.84
+    },
+    {
+      "fg": "foreground",
+      "bg": "destructive-soft",
+      "level": "must",
+      "light": 17.22,
+      "dark": 15.59
+    },
+    {
+      "fg": "muted-foreground",
+      "bg": "destructive-soft",
+      "level": "info",
+      "light": 4.09,
+      "dark": 6.37
+    },
+    {
+      "fg": "foreground",
+      "bg": "accent-soft",
+      "level": "must",
+      "light": 16.17,
+      "dark": 8.54
+    },
+    {
+      "fg": "muted-foreground",
+      "bg": "accent-soft",
+      "level": "info",
+      "light": 3.84,
+      "dark": 3.49
+    },
+    {
+      "fg": "foreground",
+      "bg": "info-soft",
+      "level": "must",
+      "light": 17.69,
+      "dark": 15.73
+    },
+    {
+      "fg": "muted-foreground",
+      "bg": "info-soft",
+      "level": "info",
+      "light": 4.2,
+      "dark": 6.43
+    },
+    {
+      "fg": "foreground",
+      "bg": "warning-soft",
+      "level": "must",
+      "light": 18.32,
+      "dark": 15.41
+    },
+    {
+      "fg": "muted-foreground",
+      "bg": "warning-soft",
+      "level": "info",
+      "light": 4.35,
+      "dark": 6.3
+    },
+    {
+      "fg": "foreground",
+      "bg": "success-soft",
+      "level": "must",
+      "light": 18.02,
+      "dark": 15.83
+    },
+    {
+      "fg": "muted-foreground",
+      "bg": "success-soft",
+      "level": "info",
+      "light": 4.28,
+      "dark": 6.47
+    },
+    {
+      "fg": "foreground",
+      "bg": "danger-soft",
+      "level": "must",
+      "light": 17.22,
+      "dark": 15.59
+    },
+    {
+      "fg": "muted-foreground",
+      "bg": "danger-soft",
+      "level": "info",
+      "light": 4.09,
+      "dark": 6.37
+    },
+    {
+      "fg": "muted-foreground",
+      "bg": "muted",
+      "level": "info",
+      "light": 4.33,
+      "dark": 5.7
+    },
+    {
+      "fg": "muted-foreground",
+      "bg": "card",
+      "level": "info",
+      "light": 4.75,
+      "dark": 7.81
+    }
+  ],
+  "skipped": [
+    {
+      "name": "--shadow-x",
+      "reason": "shadow geometry: build as a Figma effect style by hand"
+    },
+    {
+      "name": "--shadow-y",
+      "reason": "shadow geometry: build as a Figma effect style by hand"
+    },
+    {
+      "name": "--shadow-blur",
+      "reason": "shadow geometry: build as a Figma effect style by hand"
+    },
+    {
+      "name": "--shadow-spread",
+      "reason": "shadow geometry: build as a Figma effect style by hand"
+    },
+    {
+      "name": "--shadow-opacity",
+      "reason": "shadow geometry: build as a Figma effect style by hand"
+    },
+    {
+      "name": "--shadow-2xs",
+      "reason": "box-shadow: build as a Figma effect style by hand"
+    },
+    {
+      "name": "--shadow-xs",
+      "reason": "box-shadow: build as a Figma effect style by hand"
+    },
+    {
+      "name": "--shadow-sm",
+      "reason": "box-shadow: build as a Figma effect style by hand"
+    },
+    {
+      "name": "--shadow",
+      "reason": "box-shadow: build as a Figma effect style by hand"
+    },
+    {
+      "name": "--shadow-md",
+      "reason": "box-shadow: build as a Figma effect style by hand"
+    },
+    {
+      "name": "--shadow-lg",
+      "reason": "box-shadow: build as a Figma effect style by hand"
+    },
+    {
+      "name": "--shadow-xl",
+      "reason": "box-shadow: build as a Figma effect style by hand"
+    },
+    {
+      "name": "--shadow-2xl",
+      "reason": "box-shadow: build as a Figma effect style by hand"
+    }
+  ],
+  "shadowPresets": [
+    "--shadow-2xs",
+    "--shadow-xs",
+    "--shadow-sm",
+    "--shadow",
+    "--shadow-md",
+    "--shadow-lg",
+    "--shadow-xl",
+    "--shadow-2xl"
+  ]
+}

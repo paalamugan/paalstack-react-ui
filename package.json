@@ -40,6 +40,8 @@
     "docs:build": "pnpm docs:extract && pnpm docs:generate",
     "prepare": "pnpm build:config",
     "validate:package-exports": "node ./scripts/validate-package-exports.js",
+    "figma:tokens": "node ./scripts/figma-kit/generate.mjs",
+    "figma:tokens:test": "node ./scripts/figma-kit/test-plugin.mjs",
     "preview": "pnpm storybook:build && serve storybook-static",
     "preview:docs": "pnpm storybook:build:docs && serve storybook-static",
     "commit": "cz",
