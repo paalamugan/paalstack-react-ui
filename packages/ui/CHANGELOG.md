@@ -1,5 +1,40 @@
 # @paalstack/react-ui
 
+## 1.9.0
+
+### Minor Changes
+
+- [`a9de69d`](https://github.com/paalamugan/paalstack-react-ui/commit/a9de69dc280e2c4706a15787dfe4090aa73225f8) Thanks [@paalamugan](https://github.com/paalamugan)! - Add `PopoverAnchor`, the last name in the shadcn popover API this library was missing.
+
+  Base UI positions a popover against its trigger, and expresses any other reference
+  point as an `anchor` prop on the positioner. There is no anchor part to export the way
+  Radix has one, so the new component registers itself with the popover root through
+  context and the content hands that element to the positioner.
+
+      <PopoverRoot>
+        <PopoverTrigger>Open</PopoverTrigger>
+        <PopoverAnchor>
+          <Input />
+        </PopoverAnchor>
+        <PopoverContent>Anchored to the field, not the button</PopoverContent>
+      </PopoverRoot>
+
+  Without an anchor the behaviour is unchanged: the positioner receives `undefined` and
+  falls back to the trigger. That keeps every existing call site identical.
+
+### Patch Changes
+
+- [`2500fad`](https://github.com/paalamugan/paalstack-react-ui/commit/2500fad2e6b0bef6f9194f81b50eb8a8df4535e4) Thanks [@paalamugan](https://github.com/paalamugan)! - Darken `--muted-foreground` in light mode so muted text passes AA on the muted band.
+
+  The pair measured 4.34:1 as shipped: `#64748b` on `#f1f5f9`. That is under 4.5, and
+  it is the most common pairing in the new section kit, where every tinted band puts
+  its description and footnote in muted grey. The token is now `oklch(0.538 0.041
+257.44)`, `#5f6f86`, which measures 4.67:1 on `--muted` and 5.12:1 on `--card`.
+
+  The Figma token gate treated `muted-foreground` on `muted` as informational, which
+  is how a failing pair shipped in the first place. It is now a must-pair, and the
+  kit reports 35 of 35 gated pairs passing.
+
 ## 1.8.0
 
 ### Minor Changes
