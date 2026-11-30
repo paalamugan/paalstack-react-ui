@@ -75,6 +75,40 @@ If a release cannot wait for the secret, `npm login` here and then `pnpm release
 from the repo root. That publishes and creates the tag. It does not fix CI, so the
 secret still needs replacing before the next release.
 
+## E409 "Cannot publish over previously staged version"
+
+This one is not auth and not a bad version. npm has a staging queue: a publish can
+be accepted into the queue and still be invisible to `npm view`, because a
+maintainer has to approve it with 2FA proof of presence before it goes live. npm
+stages publishes from tokens that bypass 2FA, and from packages that have staged
+publishing switched on. In that case `npm publish` exits 0, changesets prints
+"packages published successfully", the git tag is created, and the registry has
+nothing.
+
+How to tell it apart from a dead token:
+
+- a dead token answers `E404 Not Found - PUT` (or 401 from `npm whoami`);
+- a staged publish answers `E409 ... Cannot publish over previously staged
+  version "<version>"` on the retry, because the first attempt is sitting in the
+  queue.
+
+To clear it, with 2FA in front of you:
+
+```bash
+npm login
+npm stage list @paalstack/react-components   # find the stage id for the version
+npm stage approve <stage-id>                 # or: npm stage reject <stage-id>
+npm view @paalstack/react-components@<version> version
+```
+
+The same queue is visible on npmjs.com under the package's staged versions. A
+token cannot approve its own staged publish: approval is the 2FA step the queue
+exists to require. If the queue is not wanted, turn staged publishing off for the
+package in its npm settings and the next publish goes straight to the registry.
+
+Never re-run the release before clearing the queue. The retry cannot succeed, and
+it leaves a second failure that looks like auth.
+
 ## The endgame: no token at all
 
 npm supports trusted publishing over OIDC, which removes the expiring secret

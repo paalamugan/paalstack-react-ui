@@ -166,4 +166,4 @@ jobs:
       - name: Explain a failed publish
         if: failure() && steps.changesets.outcome == 'failure'
         run: |
-          echo "::error title=The release did not publish::The build and tests passed and changesets reached the registry, so this is npm auth. npm answers 404 for a scoped publish the token cannot perform. Mint a granular token with read and write on @paalstack, run: gh secret set NPM_TOKEN, then re-run this workflow from the Actions tab. See docs/release-auth.md."
+          echo "::error title=The release did not publish::Read the changesets step above before changing the token. npm answers E409 'Cannot publish over previously staged version' when a previous attempt is waiting in npm's staged-publish queue: approve it with 2FA (npm stage list, npm stage approve <id>) and do NOT re-run this workflow. Only if the error is E404 or 401 is it the token: mint a granular token with read and write on @paalstack, run gh secret set NPM_TOKEN. See docs/release-auth.md."
