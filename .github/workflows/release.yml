@@ -4,6 +4,10 @@ on:
   push:
     branches:
       - main
+    # A markdown-only push cannot change a package version, but it would still
+    # run the publish path and fail on whatever is in the npm staging queue.
+    paths-ignore:
+      - '**/*.md'
   workflow_dispatch:
 
 concurrency:
